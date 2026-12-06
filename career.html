@@ -115,6 +115,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <body>
 <div class="wrap" id="app"></div>
 <script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
+<script>
 /* Career interests test (Holland RIASEC model, simplified for teenagers). Scoring: Yes = 2, Not sure = 1, No = 0. */
 const TYPES = {
   R:{name:"The Maker", ru:"Практик", color:"#E2457E",

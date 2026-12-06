@@ -101,6 +101,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <div class="wrap" id="app"></div>
 
 <script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
+<script>
 /* ---------- Content: trainings in FIPI format (task 12 and tasks 13–19) ---------- */
 const I12 = "Вы проводите информационный поиск в ходе выполнения проектной работы. Определите, в каком из текстов A–F содержатся ответы на вопросы 1–7. Один из вопросов останется без ответа. Под каждой буквой текста выбери номер вопроса.";
 const I1319 = "Прочитайте текст. Определите, какие из утверждений 13–19 соответствуют содержанию текста (1 — True), какие не соответствуют (2 — False) и о чём в тексте не сказано, то есть на основании текста нельзя дать ни положительного, ни отрицательного ответа (3 — Not stated).";

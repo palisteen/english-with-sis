@@ -105,6 +105,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 </div>
 
 <script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
+<script>
 const RAW = `ACT|action=действие;active=активный;activity=занятие, деятельность;actor=актёр
 ADD|addition=добавление;additional=дополнительный
 ADMIRE|admiration=восхищение;admirer=поклонник

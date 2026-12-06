@@ -113,6 +113,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <body>
 <div class="wrap" id="app"></div>
 <script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
+<script>
 const SPEAK = [{"id": "s1", "tag": "class", "kind": "read", "title": "Задание 1 · Чтение вслух", "topic": "The Trans-Siberian Railway", "text": "The Trans-Siberian Railway is the longest railway in the world. It connects Moscow with Vladivostok, a city on the Pacific coast. The line is about 9,300 kilometres long and crosses eight time zones. Its construction started in 1891 and took more than twenty years. Thousands of workers built bridges and tunnels in very difficult conditions: in winter the temperature sometimes fell below minus forty degrees. Today a journey from one end of the railway to the other takes about a week. Passengers sleep, eat and make friends on the train, and many tourists from all over the world dream about this trip. Through the window they can see endless forests, wide rivers and Lake Baikal, the deepest lake on Earth.", "tricky": [["9,300", "nine thousand three hundred"], ["1891", "eighteen ninety-one"], ["Pacific", "pə-SI-fik"], ["thousands", "THOU-zəndz"], ["tunnels", "TA-nəlz"], ["temperature", "TEM-prə-chə"], ["journey", "JUR-ni"], ["Earth", "ёрс, а не «ерт»"]]}, {"id": "s2", "tag": "class", "kind": "interview", "title": "Задание 2 · Интервью", "topic": "Winter holidays", "intro": "You are going to take part in a telephone survey about holidays. You have to answer six questions. Give full answers to the questions. Remember that you have 40 seconds to answer each question.", "qs": [["How old are you?", "I’m fifteen years old. I’m in the ninth grade at school."], ["What is your favourite holiday?", "My favourite holiday is New Year. I love it because all my family gets together and we give each other presents."], ["How do you usually celebrate New Year?", "We usually decorate the New Year tree and cook a big dinner. At midnight we watch fireworks and make wishes."], ["What did you do during your last winter holidays?", "During my last winter holidays I went skating with my friends. I also watched a lot of films and slept a lot."], ["What present would you like to get this year and why?", "I would like to get new headphones because my old ones are broken. I listen to music every day, so I really need them."], ["What would you recommend to a person who feels sad in winter?", "I would recommend going for a walk every day and spending time with friends. It is also a good idea to do sport, because it makes you feel happier."]]}, {"id": "s3", "tag": "class", "kind": "mono", "title": "Задание 3 · Монолог", "topic": "Watching films and TV series", "intro": "You are going to give a talk about watching films and TV series.", "plan": ["why people like watching TV series", "what kind of series are popular with teenagers", "what your favourite series is and why", "whether watching series in English can help you learn the language"], "sample": "I am going to give a talk about watching films and TV series. Nowadays a lot of people watch series in their free time. They help us relax after a busy day and forget about our problems. Moreover, it is interesting to follow the lives of the characters. As for teenagers, they usually like comedies, fantasy and mystery series. Many of my friends enjoy series about school life, because they can see themselves in the characters. My favourite series is Stranger Things. I like it because the story is exciting and a little scary, and the friendship between the main characters is really touching. In my opinion, watching series in English is a great way to learn the language. You hear how real people speak and learn a lot of new words. At first it is better to watch with subtitles. That’s all I wanted to say about watching films and TV series."}, {"id": "s4", "tag": "hw", "kind": "read", "title": "Задание 1 · Чтение вслух", "topic": "Honey bees", "text": "Bees are among the most useful insects on our planet. They do not only make honey: they also carry pollen from one flower to another, and this helps plants to produce fruit and seeds. Scientists say that about a third of the food we eat depends on bees and other pollinators. A bee colony can have from 20,000 to 60,000 bees, but there is only one queen. She can lay up to 2,000 eggs a day. Worker bees live only five or six weeks in summer, and during this short life they fly hundreds of kilometres. Unfortunately, the number of bees is falling in many countries. To help them, people plant more flowers and use fewer chemicals in their gardens.", "tricky": [["20,000", "twenty thousand"], ["insects", "IN-sekts"], ["pollen", "PO-lən"], ["third", "сёрд"], ["queen", "куин"], ["eggs", "эгз"], ["hundreds", "HAN-drədz"], ["chemicals", "KE-mi-kəlz, «к» в начале"]]}, {"id": "s5", "tag": "hw", "kind": "interview", "title": "Задание 2 · Интервью", "topic": "School and future", "intro": "You are going to take part in a telephone survey about school life. You have to answer six questions. Give full answers to the questions. Remember that you have 40 seconds to answer each question.", "qs": [["What form are you in?", "I’m in the ninth form. This year I’m going to take my exams."], ["What is your favourite school subject and why?", "My favourite subject is English, because I like watching series and talking to people from other countries."], ["How much time do you spend on homework every day?", "I usually spend about two hours on homework every day. Sometimes it takes more time before tests."], ["What did you do last weekend?", "Last weekend I met my friends and we went to the cinema. On Sunday I helped my mum at home and did my homework."], ["What job would you like to do in the future?", "In the future I would like to be a financial analyst, because I like working with numbers and I am good at planning."], ["What advice would you give to a student who is nervous before exams?", "I would advise them to sleep well and not to study all night. It is also important to make a plan and take short breaks."]]}, {"id": "s6", "tag": "hw", "kind": "mono", "title": "Задание 3 · Монолог", "topic": "Choosing a profession", "intro": "You are going to give a talk about choosing a profession.", "plan": ["why choosing a profession is important", "what jobs are popular with young people today", "what job you would like to have and why", "how school can help you choose a future job"], "sample": "I am going to give a talk about choosing a profession. Choosing a profession is one of the most important decisions in our life. If you like your job, you will be happy and successful. Nowadays young people often want to work in IT, design or marketing. Jobs connected with computers are popular because they are well paid and interesting. As for me, I would like to become a financial analyst. I like working with numbers and making plans, and I am a very careful person. Besides, this job gives you a chance to work for a big company. I think school can help us a lot. We can find out which subjects we are good at and take part in career tests and excursions. That’s all I wanted to say about choosing a profession."}];
 const TAGS = {class:"На занятии", hw:"Домашка", bonus:"Дополнительно"};
 const KEY = "ews-speak-results";
@@ -120,6 +124,7 @@ const PREP = 90, READ = 120, ANSWER = 40, MONO = 120;
 
 function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } }
 const app = document.getElementById("app");
+const add = (...k) => app.append(...k.filter(x => x != null));
 function h(tag, attrs, ...kids){ const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)){ if (v == null) continue; if (k === "class") e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; }
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.max(0, Math.floor(s % 60))).padStart(2, "0");
 
@@ -186,6 +191,11 @@ function renderList(){
   const results = store(KEY) || {};
   const nameIn = h("input", {type:"text", id:"student-name", placeholder:"Твоё имя", value:store("ews-name") || ""});
   nameIn.addEventListener("input", () => store("ews-name", nameIn.value.trim()));
+  const resetBtn = h("button", {type:"button", class:"btn"}, "Сбросить результаты");
+  resetBtn.onclick = () => {
+    if (resetBtn.dataset.sure){ try { localStorage.removeItem("ews-speak-results"); } catch(e){} location.reload(); return; }
+    resetBtn.dataset.sure = "1"; resetBtn.textContent = "Точно сбросить? Нажми ещё раз";
+  };
   const list = h("div", {class:"list"});
   SPEAK.forEach((t, i) => {
     const r = results[t.id];
@@ -195,13 +205,14 @@ function renderList(){
       h("p", {class:"hint"}, t.title + " · " + t.topic),
       r ? h("span", {class:"done"}, "Самооценка: " + r.best + " / " + r.max) : null));
   });
-  app.append(
+  add(
     h("div", {class:"top"}, h("a", {href:"index.html"}, "← На главную"), h("span", {class:"hint"}, "Устная часть · 15 баллов")),
     h("header", {style:"display:flex;flex-direction:column;gap:8px"}, h("h1", null, "Speaking: тренажёр"),
       h("p", {class:"lead"}, "Как на экзамене: таймер, вопросы голосом и запись твоего ответа. Потом слушаешь себя, сравниваешь с образцом и проверяешь по критериям ФИПИ.")),
     canRec ? null : h("p", {class:"warn"}, "Этот браузер не даёт записывать звук. Если ты открыла сайт из Telegram, нажми ••• → «Открыть в браузере» (Safari или Chrome)."),
     h("div", {class:"name"}, h("label", {for:"student-name"}, "Имя для результата:"), nameIn),
     list,
+    Object.keys(results).length ? h("div", {style:"display:flex;justify-content:flex-end"}, resetBtn) : null,
     h("footer", null, "Задания составлены в формате ФИПИ · голоса озвучены синтезатором речи · English with Sis"));
 }
 
@@ -240,7 +251,7 @@ function checklist(items, onChange){
 function renderRead(t, idx){
   const stage = h("div", {class:"box"});
   const textBox = h("div", {class:"box"}, h("h2", null, t.topic), h("p", {class:"rtext"}, t.text));
-  app.append(...header(t, idx),
+  add(...header(t, idx),
     h("p", {class:"instr"}, "Задание 1. У тебя 1,5 минуты, чтобы прочитать текст про себя, а потом 2 минуты, чтобы прочитать его вслух. Запись включится сама."),
     textBox, stage);
   micGate(stage, async () => {
@@ -281,7 +292,7 @@ function renderRead(t, idx){
 /* Task 2: interview */
 function renderInterview(t, idx){
   const stage = h("div", {class:"box"});
-  app.append(...header(t, idx),
+  add(...header(t, idx),
     h("p", {class:"instr"}, "Задание 2. Ты услышишь 6 вопросов. На каждый ответ — 40 секунд, запись включается сама. Отвечай полно: 2–3 предложения."),
     h("p", {class:"hint"}, t.intro), stage);
   micGate(stage, async () => {
@@ -320,7 +331,7 @@ function renderInterview(t, idx){
 /* Task 3: monologue */
 function renderMono(t, idx){
   const stage = h("div", {class:"box"});
-  app.append(...header(t, idx),
+  add(...header(t, idx),
     h("p", {class:"instr"}, "Задание 3. 1,5 минуты на подготовку, потом 2 минуты говоришь. Нужно 10–12 предложений, все 4 пункта плана, вступление и заключение."),
     h("div", {class:"card3"}, h("p", {style:"font-weight:800"}, t.intro), h("p", null, "Remember to say:"), h("ol", null, t.plan.map(p => h("li", null, p))),
       h("p", null, "You have to talk continuously.")),

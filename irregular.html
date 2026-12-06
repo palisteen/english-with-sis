@@ -112,10 +112,28 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 .sq .opts button.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .sq .why{font-size:14px;color:var(--muted)}
 .prog{font-weight:800;color:var(--muted)}
+.step{font-size:20px;margin-top:6px}
+.pbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--pink)}
+.progress .big2{font-family:var(--display);font-size:26px;font-weight:700}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats3 div{background:var(--bg);border-radius:12px;padding:8px 10px;font-weight:800;font-size:18px}
+.stats3 small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.setcard{font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--fg)}
+.setcard.on{border-color:var(--blue);background:var(--blue-soft)}
+.setcard:disabled{opacity:.5;cursor:default}
+.setcard .sn{font-weight:800}
+.setcard .se,.setcard .sc{font-size:13px;color:var(--muted);font-weight:600}
+.hist{margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
 <script>
 /* [infinitive, past simple, past participle, translation]; "/" separates accepted variants */
 const VERBS = [
@@ -154,14 +172,7 @@ function pattern(v){
   if (b === c) return "abb";
   return "abc";
 }
-const GROUPS = [
-  ["mine", "⭐ Мои ошибки", v => MINE.includes(v[0])],
-  ["all", "Все " + VERBS.length, v => true],
-  ["aaa", "put–put–put", v => pattern(v) === "aaa"],
-  ["abb", "buy–bought–bought", v => pattern(v) === "abb"],
-  ["abc", "break–broke–broken", v => pattern(v) === "abc"],
-  ["aba", "come–came–come", v => pattern(v) === "aba"]
-];
+
 const SENT = [
   ["Yesterday Mike ___ his phone on the way to school. (lose)", ["lost","losed","lose"], 0, "Past Simple: lose — lost — lost."],
   ["The phone was ___ to him for his birthday. (give)", ["gave","given","give"], 1, "Пассив: was + 3-я форма. give — gave — given."],
@@ -176,57 +187,128 @@ const SENT = [
   ["Oh no! Somebody has ___ my bike! (steal)", ["stole","stolen","stealed"], 1, "has + 3-я форма: steal — stole — stolen."],
   ["Jenny ___ a terrible pain and started to cry. (feel)", ["felt","feeled","fell"], 0, "feel — felt — felt. Не путай с fall — fell (упасть)."]
 ];
-const KEY = "ews-irr-results";
-
+/* ---------- Saved progress (this browser only) ---------- */
+const SK = "ews-irr";
 function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } }
+let S = Object.assign({known:{}, review:{}, tests:[], sent:null}, store(SK) || {});
+const save = () => store(SK, S);
+
+const SETS = [
+  {id:"mine",   name:"⭐ Ошибки из пробника", ex:"break, give, put, drive…",  f:v => MINE.includes(v[0])},
+  {id:"review", name:"🔁 На повторение",      ex:"ошибки из теста и «Повторить»", f:v => !!S.review[v[0]]},
+  {id:"all",    name:"📚 Все глаголы",         ex:"всё, что нужно для ОГЭ",   f:v => true},
+  {id:"aaa",    name:"Все 3 формы одинаковые", ex:"put – put – put",          f:v => pattern(v) === "aaa"},
+  {id:"abb",    name:"2-я и 3-я одинаковые",   ex:"buy – bought – bought",    f:v => pattern(v) === "abb"},
+  {id:"abc",    name:"Все 3 формы разные",     ex:"break – broke – broken",   f:v => pattern(v) === "abc"},
+  {id:"aba",    name:"1-я и 3-я одинаковые",   ex:"come – came – come",       f:v => pattern(v) === "aba"}
+];
+const MODES = [
+  ["cards", "🃏 Учить карточки", "Видишь глагол, вспоминаешь 2-ю и 3-ю формы и переворачиваешь карточку. «Знаю» — глагол выучен, это сохранится. «Повторить» — глагол попадёт в набор «На повторение»."],
+  ["test",  "✍️ Тест", "До 15 глаголов из выбранного набора: впиши 2-ю и 3-ю формы. Верные глаголы станут выученными, ошибки попадут в «На повторение»."],
+  ["sent",  "📝 В предложении", "12 предложений с ошибками из пробника и домашек: нужна 2-я форма или 3-я? Здесь набор глаголов не важен."]
+];
+
 const app = document.getElementById("app");
+const add = (...k) => app.append(...k.filter(x => x != null));
 function h(tag, attrs, ...kids){ const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)){ if (v == null) continue; if (k === "class") e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => s.trim().toLowerCase().replace(/\s+/g, " ");
 const okForm = (input, right) => right.split("/").includes(norm(input));
+const stamp = () => { const d = new Date(); return d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}); };
 
-let state = {mode:"cards", group:"mine"};
+let ui = {set:"mine", mode:"cards"};
+const setOf = id => SETS.find(s => s.id === id);
+const verbsOf = id => VERBS.filter(setOf(id).f);
+const knownIn = list => list.filter(v => S.known[v[0]]).length;
+const bar = (n, total) => h("div", {class:"pbar"}, h("i", {style:"width:" + (total ? n / total * 100 : 0) + "%"}));
+
+const progressBox = h("div", {class:"box progress"});
+const setsBox = h("div", {class:"sets"});
+const modesBox = h("div", {class:"tabs"});
+const modeHint = h("p", {class:"hint"});
 const stage = h("div", {class:"box"});
 
-function chips(items, key, cls){
-  return h("div", {class:"tabs"}, items.map(([val, lab]) => {
-    const b = h("button", {type:"button", class:"chip " + (cls || ""), "aria-pressed":String(state[key] === val)}, lab);
-    b.onclick = () => { state[key] = val; render(); };
-    return b;
-  }));
+function renderProgress(){
+  const n = knownIn(VERBS), r = Object.keys(S.review).length, last = S.tests[0];
+  const reset = h("button", {type:"button", class:"btn"}, "Сбросить прогресс");
+  reset.onclick = () => {
+    if (reset.dataset.sure){ try { localStorage.removeItem(SK); } catch(e){} S = {known:{}, review:{}, tests:[], sent:null}; renderAll(); return; }
+    reset.dataset.sure = "1"; reset.textContent = "Точно сбросить? Нажми ещё раз";
+  };
+  progressBox.innerHTML = "";
+  progressBox.append(
+    h("h2", null, "Твой прогресс"),
+    h("p", {class:"big2"}, "Выучено " + n + " из " + VERBS.length), bar(n, VERBS.length),
+    h("div", {class:"stats3"},
+      h("div", null, h("small", null, "На повторение"), String(r)),
+      h("div", null, h("small", null, "Последний тест"), last ? last.score + " / " + last.max : "—"),
+      h("div", null, h("small", null, "Предложения, лучший"), S.sent ? S.sent.best + " / 12" : "—")),
+    h("p", {class:"hint"}, "Прогресс сохраняется в этом браузере. На другом телефоне или компьютере он свой."),
+    n || r || S.tests.length || S.sent ? reset : null);
 }
-function pool(){ const g = GROUPS.find(x => x[0] === state.group); return VERBS.filter(g[2]); }
+function renderSets(){
+  setsBox.innerHTML = "";
+  SETS.forEach(s => {
+    const list = verbsOf(s.id); const k = knownIn(list);
+    const b = h("button", {type:"button", class:"setcard" + (ui.set === s.id ? " on" : ""), disabled:!list.length},
+      h("span", {class:"sn"}, s.name), h("span", {class:"se"}, s.ex),
+      h("span", {class:"sc"}, !list.length ? "пока пусто" : s.id === "review" ? list.length + " глаг. — выучи их снова" : "выучено " + k + " из " + list.length), bar(k, list.length));
+    b.onclick = () => { ui.set = s.id; renderSets(); renderStage(); };
+    setsBox.append(b);
+  });
+}
+function renderModes(){
+  modesBox.innerHTML = "";
+  MODES.forEach(([id, lab, hint]) => {
+    const b = h("button", {type:"button", class:"chip mode", "aria-pressed":String(ui.mode === id)}, lab);
+    b.onclick = () => { ui.mode = id; renderModes(); renderStage(); };
+    modesBox.append(b);
+    if (ui.mode === id) modeHint.textContent = hint;
+  });
+}
+function renderStage(){
+  stage.innerHTML = "";
+  ({cards:renderCards, test:renderTest, sent:renderSent})[ui.mode]();
+}
+function refresh(){ renderProgress(); renderSets(); }
 
-function render(){
+function renderAll(){
   app.innerHTML = "";
   const nameIn = h("input", {type:"text", id:"student-name", placeholder:"Твоё имя", value:store("ews-name") || ""});
   nameIn.addEventListener("input", () => store("ews-name", nameIn.value.trim()));
-  const best = store(KEY) || {};
-  app.append(
-    h("div", {class:"top"}, h("a", {href:"index.html"}, "← На главную"), h("span", {class:"hint"}, "Нужно для заданий 20–28 и для письма")),
+  if (!verbsOf(ui.set).length) ui.set = "mine";
+  add(
+    h("div", {class:"top"}, h("a", {href:"index.html"}, "← На главную"), h("span", {class:"hint"}, "Задания 20–28, письмо и устная часть")),
     h("header", {style:"display:flex;flex-direction:column;gap:8px"}, h("h1", null, "Irregular verbs"),
-      h("p", {class:"lead"}, VERBS.length + " неправильных глаголов, которые встречаются в ОГЭ. Начни с карточек, потом проверь себя тестом. Звёздочкой отмечены глаголы, в которых были ошибки на пробнике и в домашках.")),
+      h("p", {class:"lead"}, VERBS.length + " неправильных глаголов для ОГЭ. Выбери набор глаголов и способ тренировки. Начни с ошибок из пробника.")),
     h("div", {class:"name"}, h("label", {for:"student-name"}, "Имя для результата:"), nameIn),
-    chips([["cards", "🃏 Карточки"], ["test", "✍️ Тест: напиши формы"], ["sent", "📝 В предложении"]], "mode", "mode"),
-    state.mode === "sent" ? null : chips(GROUPS.map(g => [g[0], g[1]]), "group"),
-    best.test ? h("p", {class:"hint"}, "Лучший результат теста: " + best.test.best + " / " + best.test.max) : null,
+    progressBox,
+    h("h2", {class:"step"}, "1. Какие глаголы учим?"), setsBox,
+    h("h2", {class:"step"}, "2. Как тренируемся?"), modesBox, modeHint,
     stage,
     h("footer", null, "English with Sis · 2-я форма — Past Simple, 3-я — Present Perfect и пассив"));
-  stage.innerHTML = "";
-  ({cards:renderCards, test:renderTest, sent:renderSent})[state.mode]();
+  renderProgress(); renderSets(); renderModes(); renderStage();
 }
 
-/* Cards: tap to flip, "знаю" removes the verb, "повторить" sends it to the end */
-function renderCards(){
-  let deck = shuffle(pool()), known = 0;
-  const total = deck.length;
-  const prog = h("p", {class:"prog"});
+/* ---------- Cards ---------- */
+function renderCards(all){
+  const list = verbsOf(ui.set);
+  let deck = shuffle(all ? list : list.filter(v => !S.known[v[0]]));
+  const head = h("p", {class:"prog"});
+  if (!deck.length){
+    const again = h("button", {type:"button", class:"btn"}, "Повторить все ещё раз");
+    again.onclick = () => { stage.innerHTML = ""; renderCards(true); };
+    const toTest = h("button", {type:"button", class:"btn pink"}, "Пройти тест");
+    toTest.onclick = () => { ui.mode = "test"; renderModes(); renderStage(); };
+    stage.append(h("div", {class:"flash"}, h("p", {class:"inf"}, "🎉"), h("p", {class:"ru"}, "Все глаголы этого набора выучены")), h("div", {class:"rowb"}, again, toTest));
+    return;
+  }
   const card = h("div", {class:"flash", role:"button", tabindex:"0"});
   const yes = h("button", {type:"button", class:"btn"}, "✓ Знаю");
-  const again = h("button", {type:"button", class:"btn pink"}, "↻ Повторить");
+  const rep = h("button", {type:"button", class:"btn pink"}, "↻ Повторить");
   function show(){
-    prog.textContent = "Выучено " + known + " из " + total;
-    if (!deck.length){ card.innerHTML = ""; card.append(h("p", {class:"inf"}, "🎉 Все выучены!"), h("p", {class:"ru"}, "Теперь пройди тест")); yes.remove(); again.remove(); return; }
+    head.textContent = "В этом наборе осталось выучить: " + deck.length;
+    if (!deck.length){ stage.innerHTML = ""; renderCards(); return; }
     const v = deck[0]; let open = false;
     const draw = () => { card.innerHTML = ""; card.append(
       h("p", {class:"inf"}, (MINE.includes(v[0]) ? "⭐ " : "") + v[0]), h("p", {class:"ru"}, v[3]),
@@ -235,15 +317,16 @@ function renderCards(){
     card.onclick = () => { open = !open; draw(); };
     card.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); card.onclick(); } };
   }
-  yes.onclick = () => { deck.shift(); known++; show(); };
-  again.onclick = () => { deck.push(deck.shift()); show(); };
-  stage.append(prog, card, h("div", {class:"rowb"}, again, yes));
+  yes.onclick = () => { const v = deck.shift(); S.known[v[0]] = 1; delete S.review[v[0]]; save(); refresh(); show(); };
+  rep.onclick = () => { const v = deck.shift(); S.review[v[0]] = 1; save(); refresh(); deck.push(v); show(); };
+  stage.append(head, card, h("div", {class:"rowb"}, rep, yes));
   show();
 }
 
-/* Test: write V2 and V3 for 15 verbs */
+/* ---------- Test ---------- */
 function renderTest(){
-  const list = shuffle(pool()).slice(0, 15);
+  const list = shuffle(verbsOf(ui.set)).slice(0, 15);
+  const set = setOf(ui.set);
   const started = Date.now();
   const rows = list.map(v => {
     const i2 = h("input", {type:"text", autocapitalize:"off", autocomplete:"off", spellcheck:false, "aria-label":v[0] + " 2-я форма"});
@@ -254,55 +337,68 @@ function renderTest(){
   const tbl = h("table", {class:"vt"}, h("tr", null, h("th", null, "Глагол"), h("th", null, "2-я форма"), h("th", null, "3-я форма")), rows.map(r => r.tr));
   const out = h("div");
   const check = h("button", {type:"button", class:"btn pink"}, "Проверить");
-  const again = h("button", {type:"button", class:"btn"}, "Новые глаголы");
-  again.onclick = () => { stage.innerHTML = ""; renderTest(); };
+  const again = h("button", {type:"button", class:"btn"}, "Новый тест");
+  again.onclick = renderStage;
   check.onclick = () => {
+    if (check.disabled) return;
     let score = 0;
     rows.forEach(r => {
       const a = okForm(r.i2.value, r.v[1]), b = okForm(r.i3.value, r.v[2]);
       r.i2.className = a ? "ok" : "no"; r.i3.className = b ? "ok" : "no";
       r.f2.textContent = a ? "" : r.v[1]; r.f3.textContent = b ? "" : r.v[2];
-      if (a && b) score++;
+      if (a && b){ score++; S.known[r.v[0]] = 1; delete S.review[r.v[0]]; }
+      else { S.review[r.v[0]] = 1; delete S.known[r.v[0]]; }
     });
-    const all = store(KEY) || {}; const p = all.test; all.test = {best:Math.max(score, p ? p.best : 0), max:rows.length}; store(KEY, all);
-    const d = new Date(), name = store("ews-name") || "", mins = Math.max(1, Math.round((Date.now() - started) / 60000));
-    const g = GROUPS.find(x => x[0] === state.group)[1];
+    S.tests.unshift({set:set.name, score, max:rows.length, date:stamp()}); S.tests = S.tests.slice(0, 5); save(); refresh();
+    check.disabled = true;
+    const name = store("ews-name") || "", mins = Math.max(1, Math.round((Date.now() - started) / 60000));
     out.innerHTML = "";
     out.append(h("div", {class:"result"},
-      h("p", null, (name ? name + " · " : "") + "Irregular verbs · " + g),
+      h("p", null, (name ? name + " · " : "") + "Irregular verbs · " + set.name),
       h("p", {class:"big"}, score + " / " + rows.length),
-      h("p", null, score === rows.length ? "Идеально!" : score >= 12 ? "Отлично! Повтори глаголы с ошибками." : "Повтори карточки и попробуй ещё раз."),
-      h("p", {style:"opacity:.85;font-size:14px"}, d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"}) + " · время: " + mins + " мин")));
+      h("p", null, score === rows.length ? "Идеально!" : "Ошибки добавлены в набор «🔁 На повторение».") ,
+      h("p", {style:"opacity:.85;font-size:14px"}, stamp() + " · время: " + mins + " мин")),
+      history());
     out.scrollIntoView({behavior:"smooth", block:"start"});
   };
-  stage.append(h("p", {class:"hint"}, "Глагол засчитан, если обе формы верны. Где есть два варианта (learnt / learned), подходит любой."),
-    h("div", {style:"overflow-x:auto"}, tbl), h("div", {class:"player"}, check, again), out);
+  stage.append(h("p", {class:"hint"}, "Набор «" + set.name + "», " + rows.length + " глаголов. Засчитывается, если обе формы верны. Где два варианта (learnt / learned), подходит любой."),
+    h("div", {style:"overflow-x:auto"}, tbl), h("div", {class:"player"}, check, again), out, S.tests.length ? history() : null);
+}
+function history(){
+  return h("div", {class:"hist"}, h("p", {style:"font-weight:800"}, "Последние тесты"),
+    S.tests.map(t => h("p", null, t.date + " · " + t.set + " · ", h("b", null, t.score + " / " + t.max))));
 }
 
-/* Sentences: the same mistakes as in the mock exam */
+/* ---------- Sentences ---------- */
 function renderSent(){
   let done = 0, right = 0;
   const score = h("p", {class:"prog"});
-  const upd = () => score.textContent = right + " из " + SENT.length + (done === SENT.length ? (right === SENT.length ? " · Идеально! 🎉" : " · посмотри пояснения") : "");
-  stage.append(h("p", {class:"hint"}, "Предложения из твоих домашек и пробника. Подумай, какая нужна форма: 2-я (прошедшее) или 3-я (have / has / had, was / were)."));
+  const upd = () => {
+    score.textContent = right + " из " + SENT.length + (done === SENT.length ? (right === SENT.length ? " · Идеально! 🎉" : " · посмотри пояснения") : "");
+    if (done === SENT.length){ S.sent = {best:Math.max(right, S.sent ? S.sent.best : 0), last:right, date:stamp()}; save(); refresh(); }
+  };
+  stage.append(h("p", {class:"hint"}, S.sent ? "Прошлый раз: " + S.sent.last + " из 12 (" + S.sent.date + ")." : "Ответь на все 12, результат сохранится."));
   shuffle(SENT).forEach(([q, opts, a, why], i) => {
     const w = h("p", {class:"why"}); const box = h("div", {class:"opts"});
+    const verb = (q.match(/\((\w+)\)\s*$/) || [])[1];
     opts.forEach((o, j) => {
       const b = h("button", {type:"button"}, o);
       b.onclick = () => {
         if (box.dataset.done) return; box.dataset.done = "1"; done++;
         if (j === a){ right++; b.classList.add("right"); w.textContent = "Верно! " + why; }
-        else { b.classList.add("wrong"); box.children[a].classList.add("right"); w.textContent = why; }
+        else { b.classList.add("wrong"); box.children[a].classList.add("right"); w.textContent = why; if (verb){ S.review[verb] = 1; delete S.known[verb]; save(); } }
         upd();
       };
       box.append(b);
     });
     stage.append(h("div", {class:"sq"}, h("p", {style:"font-weight:800"}, (i + 1) + ". " + q), box, w));
   });
-  stage.append(score); upd();
+  const again = h("button", {type:"button", class:"btn"}, "Пройти заново");
+  again.onclick = renderStage;
+  stage.append(score, h("div", {class:"player"}, again)); score.textContent = "0 из 12";
 }
 
-render();
+renderAll();
 </script>
 <script src="newyear.js"></script>
 </body>

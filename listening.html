@@ -93,6 +93,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 <div class="wrap" id="app"></div>
 
 <script>
+/* never print "null" for optional parts */
+(function(){ const ap = Element.prototype.append; Element.prototype.append = function(...k){ return ap.apply(this, k.filter(x => x != null)); }; })();
+</script>
+<script>
 /* ---------- Content ---------- */
 const I14 = "Вы услышите четыре коротких текста, обозначенных 1, 2, 3 и 4. В заданиях 1–4 выберите вариант ответа 1, 2 или 3, который соответствует содержанию текста. Запись прозвучит дважды.";
 const I5 = "Вы услышите пять высказываний, обозначенных A, B, C, D и E. Установите соответствие между высказываниями каждого говорящего и утверждениями 1–6. Каждое утверждение используется только один раз. Одно утверждение лишнее. Запись прозвучит дважды.";
