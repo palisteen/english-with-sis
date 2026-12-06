@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Критерии ОГЭ 2027 · English with Sis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Two views via the hash: the list of all tasks (#) and one task's criteria (#t-<id>). */
+:root{
+  --bg:#FBF7F1; --surface:#FFFFFF; --fg:#22193A; --muted:#625A74; --line:#E7E0EC;
+  --pink:#E2457E; --pink-soft:#FCE6EE; --blue:#3A57E8; --blue-soft:#E6EBFD;
+  --sun:#F2C232; --sun-soft:#FDF3D2; --mint:#16936A; --mint-soft:#DDF4EB;
+  --display:"Unbounded","Arial Black",Arial,sans-serif; --body:"Nunito","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --mint:#4FD3A3; --mint-soft:#163A30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --mint:#4FD3A3; --mint-soft:#163A30; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+a{color:var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+.top a{text-decoration:none}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{display:flex;flex-direction:column;gap:14px}
+.hero h1{font-size:clamp(30px,7vw,52px);font-weight:800}
+.hero h1 span{color:var(--pink)}
+.lead{color:var(--muted);font-size:18px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.chips b{font-family:var(--display);color:var(--blue)}
+section{display:flex;flex-direction:column;gap:14px}
+section > h2{font-size:clamp(19px,4.5vw,24px);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section > h2 small{font-family:var(--body);font-size:15px;font-weight:700;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;text-decoration:none;color:var(--fg);border:2px solid transparent;transition:transform .15s,border-color .15s;min-width:0}
+a.card:hover{transform:translateY(-3px);border-color:var(--fg)}
+a.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card .num{font-family:var(--display);font-weight:800;font-size:26px}
+.card h3{font-size:17px}
+.card p{color:var(--muted);font-size:15px}
+.card .meta{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:800;padding:4px 9px;border-radius:8px;background:var(--surface);color:var(--fg)}
+.c-pink{background:var(--pink-soft)} .c-blue{background:var(--blue-soft)} .c-sun{background:var(--sun-soft)} .c-mint{background:var(--mint-soft)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.box h3{font-size:18px}
+ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.note{border-radius:16px;padding:14px 16px;background:var(--sun-soft)}
+.note.pink{background:var(--pink-soft)}
+.tbl{width:100%;overflow-x:auto}
+table{border-collapse:separate;border-spacing:0 6px;width:100%;font-size:16px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:800;padding:0 12px}
+td{background:var(--bg);padding:10px 12px;vertical-align:top}
+td:first-child{border-radius:12px 0 0 12px;font-weight:800;white-space:nowrap;width:84px}
+td:last-child{border-radius:0 12px 12px 0}
+td:only-child{border-radius:12px}
+.score{font-family:var(--display);color:var(--blue)}
+.x{text-decoration:line-through;color:var(--pink)}
+.task-head{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px}
+.task-head .num{font-family:var(--display);font-weight:800;font-size:clamp(34px,9vw,56px);line-height:1}
+.task-head h1{font-size:clamp(22px,5vw,32px)}
+.task-head p{color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 18px;text-decoration:none}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.src{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:560px){td:first-child{white-space:normal}}
+@media (prefers-reduced-motion: reduce){.card{transition:none} a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// Content of every task's page. Facts come from the ФИПИ 2027 demo, specification and codifier,
+// plus the ФИПИ 2026 methodological recommendations where noted.
+const GROUPS = [
+  {id:"listening", title:"Аудирование", sub:"задания 1–11 · 15 баллов · 30 минут"},
+  {id:"reading", title:"Чтение", sub:"задания 12–19 · 13 баллов · 30 минут"},
+  {id:"grammar", title:"Грамматика и лексика", sub:"задания 20–34 · 15 баллов · 30 минут"},
+  {id:"writing", title:"Письмо", sub:"задание 35 · 10 баллов · 30 минут"},
+  {id:"oral", title:"Устная часть", sub:"3 задания · 15 баллов · 15 минут"},
+];
+
+const SHORT_RULE = `<div class="note pink"><b>Общее правило ФИПИ:</b> ответ засчитывается, только если он записан в нужной форме и полностью совпадает с эталоном. Ответ с орфографической ошибкой считается неверным.</div>`;
+
+const TASKS = [
+  {id:"1-4", group:"listening", num:"1–4", color:"c-blue", title:"Короткие диалоги", short:"4 диалога, вопрос и 3 варианта ответа.", pts:"по 1 баллу", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Прослушать 4 коротких диалога. Каждый звучит <b>дважды</b>.</li>
+     <li>На чтение заданий даётся 30 секунд.</li>
+     <li>В ответ записать одну цифру: 1, 2 или 3.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Цифра совпадает с эталоном</td></tr>
+     <tr><td><span class="score">0</span></td><td>Неверная цифра или нет ответа</td></tr></table></div></div>
+   <div class="note">В диалоге обычно звучат все три варианта. Верный — тот, на котором собеседники остановились в конце.</div>`},
+
+  {id:"5", group:"listening", num:"5", color:"c-mint", title:"5 говорящих и рубрики", short:"Высказывания A–E и 6 рубрик, одна лишняя.", pts:"до 5 баллов", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Прослушать 5 высказываний A–E. Каждое звучит <b>дважды</b>.</li>
+     <li>На чтение задания даётся 20 секунд.</li>
+     <li>Подобрать к каждому высказыванию рубрику 1–6. Каждую рубрику можно взять только один раз, одна останется лишней.</li>
+     <li>В бланк записать 5 цифр подряд, без пробелов и запятых.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">5 баллов</span></td><td>Все 5 цифр на своих местах</td></tr>
+     <tr><td><span class="score">−1</span></td><td>За каждую цифру, которая стоит не на своём месте</td></tr>
+     <tr><td><span class="score">0</span></td><td><b>Цифр больше, чем нужно</b>, даже если верные там тоже есть</td></tr></table></div></div>`},
+
+  {id:"6-11", group:"listening", num:"6–11", color:"c-sun", title:"Интервью и таблица", short:"Заполнить пропуски словами из записи.", pts:"по 1 баллу", level:"повышенный",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Прослушать интервью. Оно звучит <b>дважды</b>.</li>
+     <li>На чтение заданий даётся 30 секунд.</li>
+     <li>Вписать в каждый пропуск <b>не более одного слова</b> из записи, без артиклей.</li>
+     <li>Числа писать <b>буквами</b>: <span class="x">12</span> → twelve.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Слово полностью совпадает с эталоном</td></tr>
+     <tr><td><span class="score">0</span></td><td>Другое слово, <b>орфографическая ошибка</b> или нет ответа</td></tr></table></div></div>
+   ${SHORT_RULE}
+   <div class="note">В демоверсии 2027 засчитываются оба написания: travelling и traveling. Пример ответов из неё: librarian, twelve, Chinese, piano, jogging.</div>`},
+
+  {id:"12", group:"reading", num:"12", color:"c-blue", title:"Тексты и вопросы", short:"6 текстов A–F и 7 вопросов, один лишний.", pts:"до 6 баллов", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Прочитать 6 коротких текстов A–F и 7 вопросов.</li>
+     <li>Найти текст, который отвечает на каждый вопрос. Один вопрос останется лишним.</li>
+     <li>В бланк записать 6 цифр подряд, без пробелов и запятых.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">6 баллов</span></td><td>Все 6 цифр на своих местах</td></tr>
+     <tr><td><span class="score">−1</span></td><td>За каждую цифру, которая стоит не на своём месте</td></tr>
+     <tr><td><span class="score">0</span></td><td><b>Цифр больше, чем нужно</b> (например, вписала все 7)</td></tr></table></div></div>`},
+
+  {id:"13-19", group:"reading", num:"13–19", color:"c-sun", title:"True / False / Not stated", short:"7 утверждений к одному тексту.", pts:"по 1 баллу", level:"повышенный",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Прочитать текст и 7 утверждений.</li>
+     <li>Для каждого утверждения записать одну цифру:<br><b>1</b> — True (соответствует тексту), <b>2</b> — False (не соответствует), <b>3</b> — Not stated (в тексте не сказано).</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Цифра совпадает с эталоном</td></tr>
+     <tr><td><span class="score">0</span></td><td>Неверная цифра или нет ответа</td></tr></table></div></div>
+   <div class="note">Утверждение противоречит тексту — это False. Если в тексте об этом ничего не сказано, это Not stated.</div>`},
+
+  {id:"20-28", group:"grammar", num:"20–28", color:"c-pink", title:"Грамматика", short:"Поставить слово в нужную форму.", pts:"по 1 баллу", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>В тексте 9 пропусков. Справа от каждого стоит слово заглавными буквами.</li>
+     <li>Изменить слово так, чтобы оно подходило по грамматике: <b>GO → went</b>, FAMOUS → the most famous.</li>
+     <li>Ответ может быть из одного или нескольких слов. В бланк пишется без пробелов: <b>wasdesigned</b>.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Форма полностью совпадает с эталоном</td></tr>
+     <tr><td><span class="score">0</span></td><td>Неверная форма, <b>орфографическая ошибка</b> или нет ответа</td></tr></table></div></div>
+   ${SHORT_RULE}
+   <div class="box"><h3>Что проверяют (по кодификатору 2027)</h3><ul>
+     <li>Времена: Present / Past / Future Simple, Present / Past Continuous, Present / Past Perfect.</li>
+     <li>Пассив: Present / Past Simple Passive, Present Perfect Passive.</li>
+     <li>Условные предложения: только 0, I и II типа.</li>
+     <li>Степени сравнения, местоимения (its, mine, themselves), числительные (first, twelfth), неправильные глаголы.</li></ul></div>
+   <div class="note">В демоверсии засчитываются обе формы: <b>did not mind</b> и <b>didn’t mind</b>.</div>`},
+
+  {id:"29-34", group:"grammar", num:"29–34", color:"c-mint", title:"Словообразование", short:"Образовать однокоренное слово.", pts:"по 1 баллу", level:"повышенный",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>В тексте 6 пропусков. Справа от каждого стоит слово заглавными буквами.</li>
+     <li>Образовать от него однокоренное слово, которое подходит по смыслу: SLEEP → <b>sleepy</b>, CHEER → <b>cheerful</b>, INFORM → <b>information</b>.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Слово полностью совпадает с эталоном</td></tr>
+     <tr><td><span class="score">0</span></td><td>Другое слово, <b>орфографическая ошибка</b> или нет ответа</td></tr></table></div></div>
+   ${SHORT_RULE}
+   <div class="note">Смотри, какая часть речи нужна по месту в предложении: перед существительным — прилагательное, после артикля — существительное, перед прилагательным — наречие (absolutely). Нужен ли отрицательный префикс или суффикс, решает смысл (harmless).</div>`},
+
+  {id:"35", group:"writing", num:"35", color:"c-pink", title:"Электронное письмо", short:"Ответ другу по переписке, 100–120 слов.", pts:"10 баллов", level:"повышенный",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Написать ответ на письмо друга. Объём — <b>100–120 слов</b>.</li>
+     <li>Ответить на <b>3 вопроса</b> из письма. Свои вопросы задавать не нужно.</li></ul></div>
+   <div class="note pink"><b>Объём:</b> меньше 90 слов — 0 за всё задание. Больше 132 слов — проверяют только первые 120. <b>К1 = 0</b> — 0 за всё задание.</div>
+   <div class="box"><h3>К1 · Решение коммуникативной задачи · до 3 баллов</h3>
+     <p>Проверяют 5 аспектов:</p>
+     <ul><li>Аспекты 1–3: полные и точные ответы на 3 вопроса.</li>
+     <li>Аспект 4: вежливость — благодарность за письмо или радость от него, надежда на следующие контакты.</li>
+     <li>Аспект 5: стиль — обращение, завершающая фраза, подпись (только имя).</li></ul>
+     <div class="tbl"><table>
+     <tr><td><span class="score">3</span></td><td>Все аспекты раскрыты. Можно 1 неполный или неточный аспект</td></tr>
+     <tr><td><span class="score">2</span></td><td>1 аспект не раскрыт, ИЛИ 2–3 раскрыты неполно, ИЛИ 1 не раскрыт и 1 неполно</td></tr>
+     <tr><td><span class="score">1</span></td><td>2 аспекта не раскрыты, ИЛИ 4 раскрыты неполно, ИЛИ 1 не раскрыт и 2 неполно</td></tr>
+     <tr><td><span class="score">0</span></td><td>Всё остальное → 0 за всё задание</td></tr></table></div></div>
+   <div class="box"><h3>К2 · Организация текста · до 2 баллов</h3>
+     <p>Проверяют логичность, деление на абзацы, связки; обращение, завершающую фразу и подпись — каждое на отдельной строке.</p>
+     <div class="tbl"><table>
+     <tr><td><span class="score">2</span></td><td>Не больше 1 ошибки в организации</td></tr>
+     <tr><td><span class="score">1</span></td><td>2–3 ошибки</td></tr>
+     <tr><td><span class="score">0</span></td><td>4 и больше ошибок</td></tr></table></div></div>
+   <div class="box"><h3>К3 · Лексика и грамматика · до 3 баллов</h3><div class="tbl"><table>
+     <tr><td><span class="score">3</span></td><td>Не больше 1 ошибки</td></tr>
+     <tr><td><span class="score">2</span></td><td>2–3 ошибки</td></tr>
+     <tr><td><span class="score">1</span></td><td>4 ошибки</td></tr>
+     <tr><td><span class="score">0</span></td><td>5 и больше ошибок</td></tr></table></div></div>
+   <div class="box"><h3>К4 · Орфография и пунктуация · до 2 баллов</h3><div class="tbl"><table>
+     <tr><td><span class="score">2</span></td><td>1–2 ошибки, которые не мешают пониманию</td></tr>
+     <tr><td><span class="score">1</span></td><td>3–4 ошибки</td></tr>
+     <tr><td><span class="score">0</span></td><td>5 и больше ошибок</td></tr></table></div></div>
+   <div class="box"><h3>Структура (методичка ФИПИ для экспертов)</h3><ul>
+     <li>Обращение на отдельной строке: <b>Dear Emma,</b></li>
+     <li>Благодарность за письмо — отдельный абзац.</li>
+     <li>Ответы на 3 вопроса — отдельный абзац. Можно все три в одном абзаце, можно каждый в своём.</li>
+     <li>Надежда на контакты — перед завершающей фразой.</li>
+     <li>Завершающая фраза и подпись — каждая на своей строке, подпись только именем.</li>
+     <li>Дата или адрес в письме считаются ошибкой в организации.</li></ul></div>
+   <div class="box"><h3>Как считать слова</h3><ul>
+     <li>Считаются все слова, включая обращение и подпись.</li>
+     <li>Одним словом считаются: краткие формы (I’ve, doesn’t), числа цифрами (5, 2010), слова через дефис (pop-singer, thirty-two), сокращения (UK, e-mail, TV).</li></ul></div>`},
+
+  {id:"o1", group:"oral", num:"1", color:"c-blue", title:"Чтение вслух", short:"Научно-популярный текст.", pts:"2 балла", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>1,5 минуты прочитать текст про себя.</li>
+     <li>Потом прочитать его вслух, не больше 2 минут.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">2</span></td><td>Нет необоснованных пауз. Не больше 5 фонетических ошибок, из них не больше 1–2 искажают смысл</td></tr>
+     <tr><td><span class="score">1</span></td><td>Есть необоснованные паузы. Не больше 7 фонетических ошибок, из них не больше 3 искажают смысл</td></tr>
+     <tr><td><span class="score">0</span></td><td>Больше 7 фонетических ошибок, ИЛИ 4 и больше искажают смысл</td></tr></table></div></div>
+   <div class="note">Чаще всего ошибаются в числах и датах (1868 — eighteen sixty-eight), окончаниях -ed и словах с немыми буквами (island, know).</div>`},
+
+  {id:"o2", group:"oral", num:"2", color:"c-mint", title:"Диалог-расспрос", short:"6 вопросов телефонного опроса.", pts:"6 баллов", level:"повышенный",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>Ответить на 6 вопросов. Каждый звучит один раз.</li>
+     <li>На каждый ответ — 40 секунд, подготовки нет.</li></ul></div>
+   <div class="box"><h3>Как оценивают</h3><div class="tbl"><table>
+     <tr><td><span class="score">1 балл</span></td><td>Дан полный ответ на вопрос. Отдельные ошибки не мешают его понять</td></tr>
+     <tr><td><span class="score">0</span></td><td>Нет ответа, ответ не на тот вопрос, <b>ответ одним словом или словосочетанием</b>, ошибки мешают понять</td></tr></table></div></div>
+   <div class="note"><b>По методичке ФИПИ одного полного предложения достаточно.</b> Но 2–3 предложения надёжнее: если в одном будет ошибка, ответ всё равно поймут.</div>
+   <div class="box"><h3>Пример</h3><ul>
+     <li>How long have you been learning English?</li>
+     <li><span class="x">Eight years.</span> — словосочетание, 0 баллов.</li>
+     <li><b>I have been learning English for eight years.</b> — 1 балл.</li></ul></div>`},
+
+  {id:"o3", group:"oral", num:"3", color:"c-sun", title:"Монолог", short:"Тема и план из 4 пунктов.", pts:"7 баллов", level:"базовый",
+   body:`
+   <div class="box"><h3>Что нужно сделать</h3><ul>
+     <li>1,5 минуты на подготовку.</li>
+     <li>Говорить не больше 2 минут: <b>10–12 фраз</b> по плану из 4 пунктов.</li></ul></div>
+   <div class="note pink"><b>К1 = 0</b> — 0 за всё задание.</div>
+   <div class="box"><h3>К1 · Решение коммуникативной задачи · до 3 баллов</h3><div class="tbl"><table>
+     <tr><td><span class="score">3</span></td><td>Раскрыты все 4 пункта плана, 10–12 фраз</td></tr>
+     <tr><td><span class="score">2</span></td><td>1 пункт раскрыт не полностью, 8–9 фраз</td></tr>
+     <tr><td><span class="score">1</span></td><td>Тема раскрыта в ограниченном объёме, 6–7 фраз</td></tr>
+     <tr><td><span class="score">0</span></td><td>3 пункта не раскрыты, ИЛИ 5 фраз и меньше</td></tr></table></div></div>
+   <div class="box"><h3>К2 · Организация · до 2 баллов</h3><div class="tbl"><table>
+     <tr><td><span class="score">2</span></td><td>Логично, есть вступление и заключение, связки использованы правильно</td></tr>
+     <tr><td><span class="score">1</span></td><td>Нет вступления или заключения, ИЛИ 1–3 ошибки в логике и связках</td></tr>
+     <tr><td><span class="score">0</span></td><td>Нет ни вступления, ни заключения, ИЛИ 4 и больше ошибок в логике</td></tr></table></div></div>
+   <div class="box"><h3>К3 · Язык · до 2 баллов</h3><div class="tbl"><table>
+     <tr><td><span class="score">2</span></td><td>Не больше 4 негрубых лексико-грамматических и 3 негрубых фонетических ошибок</td></tr>
+     <tr><td><span class="score">1</span></td><td>Не больше 5 лексико-грамматических и 4 фонетических ошибок</td></tr>
+     <tr><td><span class="score">0</span></td><td>6 и больше лексико-грамматических, ИЛИ 5 и больше фонетических, ИЛИ больше 3 грубых ошибок</td></tr></table></div></div>
+   <div class="note">Пункты плана, прочитанные вслух, фразами не считаются. Начни с <b>I am going to give a talk about…</b> и закончи фразой <b>That’s all I wanted to say about…</b></div>`},
+];
+
+const TRAINERS = {listening:"listening.html", reading:"reading.html", grammar:"tenses.html", oral:"speaking.html"};
+const TRAINER_NAMES = {listening:"тренажёр аудирования", reading:"тренажёр чтения", grammar:"тему про времена", oral:"тренажёр устной части"};
+
+const app = document.getElementById("app");
+
+function listView(){
+  let html = `
+  <div class="top"><a href="index.html">← На главную</a><span class="eyebrow">ФИПИ · 2027</span></div>
+  <header class="hero">
+    <span class="eyebrow">Критерии оценивания</span>
+    <h1>Как проверяют <span>ОГЭ 2027</span></h1>
+    <p class="lead">Нажми на задание, чтобы увидеть, что в нём нужно сделать и за что ставят баллы. Всё взято из демоверсии и спецификации ФИПИ на 2027 год.</p>
+    <div class="chips"><span>Всего <b>68</b> баллов</span><span>«3» — <b>29–45</b></span><span>«4» — <b>46–57</b></span><span>«5» — <b>58–68</b></span></div>
+  </header>`;
+  for (const g of GROUPS){
+    html += `<section><h2>${g.title} <small>${g.sub}</small></h2><div class="grid">`;
+    for (const t of TASKS.filter(t => t.group === g.id)){
+      html += `<a class="card ${t.color}" href="#t-${t.id}">
+        <span class="num">${g.id === "oral" ? "Устн. " : ""}${t.num}</span>
+        <h3>${t.title}</h3><p>${t.short}</p>
+        <span class="meta"><span class="pill">${t.pts}</span><span class="pill">${t.level}</span></span></a>`;
+    }
+    html += `</div></section>`;
+  }
+  html += `<div class="note">В 2027 году в ОГЭ по английскому <b>изменений нет</b>: формат тот же, что в 2026.</div>
+  <p class="src">Источники: демоверсия, спецификация, кодификатор и документ об изменениях КИМ ОГЭ 2027, ФИПИ (fipi.ru). Правила про абзацы в письме и одно предложение в устном задании 2 — из методических рекомендаций ФИПИ для экспертов 2026; рекомендаций на 2027 год пока нет.</p>
+  <footer>Сделано для наших занятий · удачи на ОГЭ!</footer>`;
+  app.innerHTML = html;
+  document.title = "Критерии ОГЭ 2027 · English with Sis";
+}
+
+function taskView(t){
+  const g = GROUPS.find(x => x.id === t.group);
+  const i = TASKS.indexOf(t), prev = TASKS[i-1], next = TASKS[i+1];
+  const label = t => (t.group === "oral" ? "Устное " : "Задание ") + t.num;
+  const tr = TRAINERS[t.group];
+  app.innerHTML = `
+  <div class="top"><a href="#">← Все задания</a><span class="eyebrow">${g.title}</span></div>
+  <header class="task-head ${t.color}">
+    <span class="num">${label(t)}</span>
+    <h1>${t.title}</h1>
+    <div class="chips"><span><b>${t.pts}</b></span><span>${t.level} уровень</span></div>
+  </header>
+  ${t.body}
+  ${tr ? `<a class="btn primary" style="align-self:flex-start" href="${tr}">Открыть ${TRAINER_NAMES[t.group]} →</a>` : ""}
+  <div class="pager">
+    ${prev ? `<a class="btn" href="#t-${prev.id}">← ${label(prev)}</a>` : "<span></span>"}
+    ${next ? `<a class="btn" href="#t-${next.id}">${label(next)} →</a>` : ""}
+  </div>
+  <p class="src">По демоверсии и спецификации ФИПИ 2027.</p>`;
+  document.title = label(t) + " · Критерии ОГЭ 2027";
+}
+
+function route(){
+  const m = location.hash.match(/^#t-(.+)$/);
+  const t = m && TASKS.find(x => x.id === m[1]);
+  t ? taskView(t) : listView();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+<script src="newyear.js"></script>
+</body>
+</html>
