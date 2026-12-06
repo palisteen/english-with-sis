@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тренажёр: Speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: list of trainings → one training view (instructions, player, questions, result). */
+:root{
+  --bg:#FBF7F1; --surface:#FFFFFF; --fg:#22193A; --muted:#625A74; --line:#E7E0EC;
+  --pink:#E2457E; --pink-soft:#FCE6EE; --blue:#3A57E8; --blue-soft:#E6EBFD;
+  --sun:#F2C232; --sun-soft:#FDF3D2; --ok:#16936A; --ok-soft:#DDF4EB; --bad:#C8384A; --bad-soft:#FBE3E6;
+  --display:"Unbounded","Arial Black",Arial,sans-serif; --body:"Nunito","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --ok:#4FD3A3; --ok-soft:#163A30; --bad:#FF7D8C; --bad-soft:#40212A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --ok:#4FD3A3; --ok-soft:#163A30; --bad:#FF7D8C; --bad-soft:#40212A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,6vw,40px)} h2{font-size:clamp(20px,4.5vw,26px)} h3{font-size:18px}
+p{margin:0}
+a{color:var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:var(--muted);font-weight:700;text-decoration:none;font-size:15px}
+.lead{color:var(--muted)}
+.hint{color:var(--muted);font-size:15px}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+input[type=text]{font:inherit;font-weight:700;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);min-width:0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:var(--surface);border:2px solid var(--line);text-decoration:none;color:var(--fg)}
+.tcard:hover{border-color:var(--fg)}
+.tcard .done{font-weight:800;color:var(--ok);font-size:14px}
+.tag{align-self:flex-start;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+.tag.class{background:var(--blue-soft);color:var(--blue)} .tag.hw{background:var(--pink-soft);color:var(--pink)} .tag.bonus{background:var(--sun-soft);color:var(--fg)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.instr{background:var(--sun-soft);border-radius:16px;padding:14px 16px;font-size:16px}
+.player{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:800;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--fg);padding:11px 20px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.status{font-weight:700;color:var(--muted)}
+.status b{color:var(--pink)}
+.listens{display:flex;gap:6px}
+.listens i{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.listens i.on{background:var(--pink)}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--muted);font-weight:700}
+.q{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;border:2px solid var(--line)}
+.q .n{font-family:var(--display);font-weight:700;color:var(--pink)}
+.q label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;cursor:pointer}
+.q label.opt:hover{background:var(--blue-soft)}
+.q.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q.no{border-color:var(--bad);background:var(--bad-soft)}
+.fix{font-weight:800;font-size:15px}
+.q.ok .fix{color:var(--ok)} .q.no .fix{color:var(--bad)}
+.stm{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;background:var(--blue-soft);font-size:16px}
+.match{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:520px){.match{grid-template-columns:repeat(3,1fr)}}
+.match .q{align-items:center;padding:10px}
+select{font:inherit;font-weight:800;font-size:18px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td.ans{width:38%}
+td input{min-width:100px}
+td,th{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle}
+th{font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-family:var(--display);font-weight:700;color:var(--pink);width:44px}
+td input{width:100%}
+tr.ok td{background:var(--ok-soft)} tr.no td{background:var(--bad-soft)}
+.result{background:var(--blue);color:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.result .big{font-family:var(--display);font-size:44px;font-weight:800;line-height:1}
+.result p{color:#fff}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+.script p{margin-top:8px;font-size:16px}
+.script b{color:var(--blue)}
+.warn{background:var(--bad-soft);color:var(--bad);border-radius:14px;padding:12px 16px;font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center}
+.timer{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:.02em;line-height:1}
+.phase{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--bg)}
+.phase.rec{background:var(--pink-soft)}
+.phase .lab{font-weight:800}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pink);margin-right:8px;animation:blink 1s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.rtext{font-size:19px;line-height:1.7}
+.card3{border-radius:18px;padding:16px;background:var(--blue-soft);display:flex;flex-direction:column;gap:8px}
+.card3 ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-weight:700}
+.ans{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.ans audio{width:100%}
+.sample{font-size:15px;color:var(--muted)}
+.chk{display:flex;flex-direction:column;gap:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue)}
+.tricky{display:flex;flex-wrap:wrap;gap:8px}
+.tricky span{padding:6px 12px;border-radius:999px;background:var(--sun-soft);font-weight:700;font-size:15px}
+.tricky small{color:var(--muted);font-weight:600}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.warn{font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const SPEAK = [{"id": "s1", "tag": "class", "kind": "read", "title": "Задание 1 · Чтение вслух", "topic": "The Trans-Siberian Railway", "text": "The Trans-Siberian Railway is the longest railway in the world. It connects Moscow with Vladivostok, a city on the Pacific coast. The line is about 9,300 kilometres long and crosses eight time zones. Its construction started in 1891 and took more than twenty years. Thousands of workers built bridges and tunnels in very difficult conditions: in winter the temperature sometimes fell below minus forty degrees. Today a journey from one end of the railway to the other takes about a week. Passengers sleep, eat and make friends on the train, and many tourists from all over the world dream about this trip. Through the window they can see endless forests, wide rivers and Lake Baikal, the deepest lake on Earth.", "tricky": [["9,300", "nine thousand three hundred"], ["1891", "eighteen ninety-one"], ["Pacific", "pə-SI-fik"], ["thousands", "THOU-zəndz"], ["tunnels", "TA-nəlz"], ["temperature", "TEM-prə-chə"], ["journey", "JUR-ni"], ["Earth", "ёрс, а не «ерт»"]]}, {"id": "s2", "tag": "class", "kind": "interview", "title": "Задание 2 · Интервью", "topic": "Winter holidays", "intro": "You are going to take part in a telephone survey about holidays. You have to answer six questions. Give full answers to the questions. Remember that you have 40 seconds to answer each question.", "qs": [["How old are you?", "I’m fifteen years old. I’m in the ninth grade at school."], ["What is your favourite holiday?", "My favourite holiday is New Year. I love it because all my family gets together and we give each other presents."], ["How do you usually celebrate New Year?", "We usually decorate the New Year tree and cook a big dinner. At midnight we watch fireworks and make wishes."], ["What did you do during your last winter holidays?", "During my last winter holidays I went skating with my friends. I also watched a lot of films and slept a lot."], ["What present would you like to get this year and why?", "I would like to get new headphones because my old ones are broken. I listen to music every day, so I really need them."], ["What would you recommend to a person who feels sad in winter?", "I would recommend going for a walk every day and spending time with friends. It is also a good idea to do sport, because it makes you feel happier."]]}, {"id": "s3", "tag": "class", "kind": "mono", "title": "Задание 3 · Монолог", "topic": "Watching films and TV series", "intro": "You are going to give a talk about watching films and TV series.", "plan": ["why people like watching TV series", "what kind of series are popular with teenagers", "what your favourite series is and why", "whether watching series in English can help you learn the language"], "sample": "I am going to give a talk about watching films and TV series. Nowadays a lot of people watch series in their free time. They help us relax after a busy day and forget about our problems. Moreover, it is interesting to follow the lives of the characters. As for teenagers, they usually like comedies, fantasy and mystery series. Many of my friends enjoy series about school life, because they can see themselves in the characters. My favourite series is Stranger Things. I like it because the story is exciting and a little scary, and the friendship between the main characters is really touching. In my opinion, watching series in English is a great way to learn the language. You hear how real people speak and learn a lot of new words. At first it is better to watch with subtitles. That’s all I wanted to say about watching films and TV series."}, {"id": "s4", "tag": "hw", "kind": "read", "title": "Задание 1 · Чтение вслух", "topic": "Honey bees", "text": "Bees are among the most useful insects on our planet. They do not only make honey: they also carry pollen from one flower to another, and this helps plants to produce fruit and seeds. Scientists say that about a third of the food we eat depends on bees and other pollinators. A bee colony can have from 20,000 to 60,000 bees, but there is only one queen. She can lay up to 2,000 eggs a day. Worker bees live only five or six weeks in summer, and during this short life they fly hundreds of kilometres. Unfortunately, the number of bees is falling in many countries. To help them, people plant more flowers and use fewer chemicals in their gardens.", "tricky": [["20,000", "twenty thousand"], ["insects", "IN-sekts"], ["pollen", "PO-lən"], ["third", "сёрд"], ["queen", "куин"], ["eggs", "эгз"], ["hundreds", "HAN-drədz"], ["chemicals", "KE-mi-kəlz, «к» в начале"]]}, {"id": "s5", "tag": "hw", "kind": "interview", "title": "Задание 2 · Интервью", "topic": "School and future", "intro": "You are going to take part in a telephone survey about school life. You have to answer six questions. Give full answers to the questions. Remember that you have 40 seconds to answer each question.", "qs": [["What form are you in?", "I’m in the ninth form. This year I’m going to take my exams."], ["What is your favourite school subject and why?", "My favourite subject is English, because I like watching series and talking to people from other countries."], ["How much time do you spend on homework every day?", "I usually spend about two hours on homework every day. Sometimes it takes more time before tests."], ["What did you do last weekend?", "Last weekend I met my friends and we went to the cinema. On Sunday I helped my mum at home and did my homework."], ["What job would you like to do in the future?", "In the future I would like to be a financial analyst, because I like working with numbers and I am good at planning."], ["What advice would you give to a student who is nervous before exams?", "I would advise them to sleep well and not to study all night. It is also important to make a plan and take short breaks."]]}, {"id": "s6", "tag": "hw", "kind": "mono", "title": "Задание 3 · Монолог", "topic": "Choosing a profession", "intro": "You are going to give a talk about choosing a profession.", "plan": ["why choosing a profession is important", "what jobs are popular with young people today", "what job you would like to have and why", "how school can help you choose a future job"], "sample": "I am going to give a talk about choosing a profession. Choosing a profession is one of the most important decisions in our life. If you like your job, you will be happy and successful. Nowadays young people often want to work in IT, design or marketing. Jobs connected with computers are popular because they are well paid and interesting. As for me, I would like to become a financial analyst. I like working with numbers and making plans, and I am a very careful person. Besides, this job gives you a chance to work for a big company. I think school can help us a lot. We can find out which subjects we are good at and take part in career tests and excursions. That’s all I wanted to say about choosing a profession."}];
+const TAGS = {class:"На занятии", hw:"Домашка", bonus:"Дополнительно"};
+const KEY = "ews-speak-results";
+const PREP = 90, READ = 120, ANSWER = 40, MONO = 120;
+
+function store(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } }
+const app = document.getElementById("app");
+function h(tag, attrs, ...kids){ const e = document.createElement(tag); if (attrs) for (const [k, v] of Object.entries(attrs)){ if (v == null) continue; if (k === "class") e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; }
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.max(0, Math.floor(s % 60))).padStart(2, "0");
+
+/* ---------- Microphone recording ---------- */
+let stream = null, stopAll = () => {};
+const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+async function getMic(){
+  if (stream) return stream;
+  stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  return stream;
+}
+function pickType(){
+  const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg"];
+  for (const t of types) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+function startRecording(){
+  const type = pickType();
+  const rec = new MediaRecorder(stream, type ? {mimeType:type} : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+  const done = new Promise(res => rec.onstop = () => res(new Blob(chunks, {type:rec.mimeType || type || "audio/webm"})));
+  rec.start();
+  return {stop: () => { if (rec.state !== "inactive") rec.stop(); return done; }};
+}
+function extOf(blob){ return /mp4|m4a|aac/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm"; }
+function player(blob){ return h("audio", {controls:true, src:URL.createObjectURL(blob), preload:"metadata"}); }
+function saveBtns(blob, name){
+  const file = name + "." + extOf(blob);
+  const a = h("a", {class:"btn", href:URL.createObjectURL(blob), download:file}, "⬇ Скачать запись");
+  const out = h("div", {class:"row2"}, a);
+  try {
+    const f = new File([blob], file, {type:blob.type});
+    if (navigator.canShare && navigator.canShare({files:[f]})){
+      const s = h("button", {type:"button", class:"btn pink"}, "Отправить");
+      s.onclick = () => navigator.share({files:[f], title:file}).catch(() => {});
+      out.prepend(s);
+    }
+  } catch(e){}
+  return out;
+}
+
+/* ---------- Countdown ---------- */
+function countdown(seconds, onTick){
+  let left = seconds, id, resolveFn;
+  const p = new Promise(res => { resolveFn = res; });
+  onTick(left);
+  id = setInterval(() => { left--; onTick(left); if (left <= 0){ clearInterval(id); resolveFn("time"); } }, 1000);
+  return {done:p, skip: () => { clearInterval(id); resolveFn("skip"); }, left: () => left};
+}
+function playAudio(src){
+  return new Promise(res => {
+    const a = new Audio(src);
+    a.onended = res; a.onerror = res;
+    a.play().catch(res);
+    stopAll = () => { a.pause(); res(); };
+  });
+}
+
+/* ---------- Pages ---------- */
+function renderList(){
+  stopAll();
+  app.innerHTML = "";
+  const results = store(KEY) || {};
+  const nameIn = h("input", {type:"text", id:"student-name", placeholder:"Твоё имя", value:store("ews-name") || ""});
+  nameIn.addEventListener("input", () => store("ews-name", nameIn.value.trim()));
+  const list = h("div", {class:"list"});
+  SPEAK.forEach((t, i) => {
+    const r = results[t.id];
+    list.append(h("a", {class:"tcard", href:"#" + t.id},
+      h("span", {class:"tag " + t.tag}, TAGS[t.tag]),
+      h("h3", null, "Тренировка " + (i + 1)),
+      h("p", {class:"hint"}, t.title + " · " + t.topic),
+      r ? h("span", {class:"done"}, "Самооценка: " + r.best + " / " + r.max) : null));
+  });
+  app.append(
+    h("div", {class:"top"}, h("a", {href:"index.html"}, "← На главную"), h("span", {class:"hint"}, "Устная часть · 15 баллов")),
+    h("header", {style:"display:flex;flex-direction:column;gap:8px"}, h("h1", null, "Speaking: тренажёр"),
+      h("p", {class:"lead"}, "Как на экзамене: таймер, вопросы голосом и запись твоего ответа. Потом слушаешь себя, сравниваешь с образцом и проверяешь по критериям ФИПИ.")),
+    canRec ? null : h("p", {class:"warn"}, "Этот браузер не даёт записывать звук. Если ты открыла сайт из Telegram, нажми ••• → «Открыть в браузере» (Safari или Chrome)."),
+    h("div", {class:"name"}, h("label", {for:"student-name"}, "Имя для результата:"), nameIn),
+    list,
+    h("footer", null, "Задания составлены в формате ФИПИ · голоса озвучены синтезатором речи · English with Sis"));
+}
+
+function header(t, idx){
+  return [
+    h("div", {class:"top"}, h("a", {href:"#"}, "← Все тренировки"), h("span", {class:"tag " + t.tag}, TAGS[t.tag])),
+    h("h1", null, "Тренировка " + (idx + 1) + ": " + t.title)];
+}
+function micGate(box, startFn){
+  const btn = h("button", {type:"button", class:"btn pink"}, "🎙 Начать");
+  const msg = h("p", {class:"hint"}, "Браузер попросит доступ к микрофону — нажми «Разрешить».");
+  btn.onclick = async () => {
+    if (!canRec){ msg.textContent = "Запись не поддерживается в этом браузере. Открой страницу в Safari или Chrome."; return; }
+    try { await getMic(); } catch(e){ msg.textContent = "Нет доступа к микрофону. Разреши его в настройках браузера и попробуй снова."; return; }
+    btn.remove(); msg.remove(); startFn();
+  };
+  box.append(h("div", {class:"row2"}, btn), msg);
+}
+function resultCard(t, idx, score, max, extra){
+  const all = store(KEY) || {};
+  const prev = all[t.id]; all[t.id] = {best:Math.max(score, prev ? prev.best : 0), max}; store(KEY, all);
+  const name = store("ews-name") || ""; const d = new Date();
+  return h("div", {class:"result"},
+    h("p", null, (name ? name + " · " : "") + "Тренировка " + (idx + 1) + " · " + t.title),
+    h("p", {class:"big"}, score + " / " + max),
+    h("p", null, extra),
+    h("p", {style:"opacity:.85;font-size:14px"}, "Самооценка по критериям ФИПИ · " + d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"})));
+}
+function checklist(items, onChange){
+  const box = h("div", {class:"chk"});
+  const inputs = items.map(txt => { const i = h("input", {type:"checkbox"}); i.onchange = onChange; box.append(h("label", null, i, h("span", null, txt))); return i; });
+  return {box, inputs};
+}
+
+/* Task 1: reading aloud */
+function renderRead(t, idx){
+  const stage = h("div", {class:"box"});
+  const textBox = h("div", {class:"box"}, h("h2", null, t.topic), h("p", {class:"rtext"}, t.text));
+  app.append(...header(t, idx),
+    h("p", {class:"instr"}, "Задание 1. У тебя 1,5 минуты, чтобы прочитать текст про себя, а потом 2 минуты, чтобы прочитать его вслух. Запись включится сама."),
+    textBox, stage);
+  micGate(stage, async () => {
+    const ph = h("div", {class:"phase"}); stage.append(ph);
+    const tm = h("p", {class:"timer"}); const skip = h("button", {type:"button", class:"btn"}, "Я готова");
+    ph.append(h("p", {class:"lab"}, "Подготовка: прочитай текст про себя"), tm, skip);
+    const c = countdown(PREP, s => tm.textContent = mmss(s)); skip.onclick = c.skip; stopAll = c.skip;
+    await c.done;
+    ph.className = "phase rec"; ph.innerHTML = "";
+    const tm2 = h("p", {class:"timer"}); const stop = h("button", {type:"button", class:"btn pink"}, "Закончила");
+    ph.append(h("p", {class:"lab"}, h("span", {class:"dot"}), "Идёт запись — читай вслух"), tm2, stop);
+    const r = startRecording();
+    const c2 = countdown(READ, s => tm2.textContent = mmss(s)); stop.onclick = c2.skip; stopAll = c2.skip;
+    await c2.done; const blob = await r.stop();
+    ph.remove();
+    const score = h("span");
+    const cl = checklist([
+      "Я дочитала текст до конца за 2 минуты",
+      "Не пропустила и не добавила ни одного слова",
+      "Правильно прочитала все числа и даты",
+      "Делала паузы на точках и запятых, а не посреди фразы",
+      "Слова из списка ниже прочитала правильно"], update);
+    const out = h("div");
+    function update(){
+      const n = cl.inputs.filter(i => i.checked).length;
+      const s = (!cl.inputs[0].checked || !cl.inputs[1].checked) ? 0 : n >= 5 ? 2 : n >= 4 ? 1 : 0;
+      out.innerHTML = ""; out.append(resultCard(t, idx, s, 2, s === 2 ? "Отлично!" : "Послушай образец и прочитай ещё раз."));
+    }
+    stage.append(
+      h("h2", null, "Твоя запись"), player(blob), saveBtns(blob, "reading-" + t.id),
+      h("h2", null, "Образец"), h("audio", {controls:true, src:"sp-" + t.id + ".mp3", preload:"none"}),
+      h("h2", null, "Трудные слова"), h("div", {class:"tricky"}, t.tricky.map(([w, hint]) => h("span", null, w + " ", h("small", null, "· " + hint)))),
+      h("h2", null, "Проверь себя"), cl.box, out);
+    update();
+  });
+}
+
+/* Task 2: interview */
+function renderInterview(t, idx){
+  const stage = h("div", {class:"box"});
+  app.append(...header(t, idx),
+    h("p", {class:"instr"}, "Задание 2. Ты услышишь 6 вопросов. На каждый ответ — 40 секунд, запись включается сама. Отвечай полно: 2–3 предложения."),
+    h("p", {class:"hint"}, t.intro), stage);
+  micGate(stage, async () => {
+    const blobs = [];
+    const ph = h("div", {class:"phase"}); stage.append(ph);
+    ph.append(h("p", {class:"lab"}, "Слушай вступление…"));
+    await playAudio("sp-" + t.id + "-intro.mp3");
+    for (let i = 0; i < t.qs.length; i++){
+      ph.className = "phase"; ph.innerHTML = "";
+      ph.append(h("p", {class:"lab"}, "Вопрос " + (i + 1) + " из 6 · слушай"));
+      await playAudio("sp-" + t.id + "-q" + (i + 1) + ".mp3");
+      ph.className = "phase rec"; ph.innerHTML = "";
+      const tm = h("p", {class:"timer"}); const stop = h("button", {type:"button", class:"btn pink"}, "Ответила");
+      ph.append(h("p", {class:"lab"}, h("span", {class:"dot"}), "Вопрос " + (i + 1) + " · отвечай"), tm, stop);
+      const r = startRecording();
+      const c = countdown(ANSWER, s => tm.textContent = mmss(s)); stop.onclick = c.skip; stopAll = c.skip;
+      await c.done; blobs.push(await r.stop());
+    }
+    ph.remove();
+    const out = h("div");
+    const checks = [];
+    stage.append(h("h2", null, "Послушай свои ответы"),
+      h("p", {class:"hint"}, "Отметь ответ, если он полный (не одно слово), отвечает именно на вопрос и в нужном времени: did → прошедшее, would like → would like."));
+    t.qs.forEach(([q, sample], i) => {
+      const c = h("input", {type:"checkbox"}); c.onchange = update; checks.push(c);
+      stage.append(h("div", {class:"ans"},
+        h("p", {style:"font-weight:800"}, (i + 1) + ". " + q), player(blobs[i]),
+        h("p", {class:"sample"}, "Образец: " + sample),
+        h("div", {class:"chk"}, h("label", null, c, h("span", null, "Полный и правильный ответ")))));
+    });
+    function update(){ const s = checks.filter(c => c.checked).length; out.innerHTML = ""; out.append(resultCard(t, idx, s, 6, s === 6 ? "Идеально!" : "Перепиши себе образцы ответов, где не получилось.")); }
+    stage.append(out); update();
+  });
+}
+
+/* Task 3: monologue */
+function renderMono(t, idx){
+  const stage = h("div", {class:"box"});
+  app.append(...header(t, idx),
+    h("p", {class:"instr"}, "Задание 3. 1,5 минуты на подготовку, потом 2 минуты говоришь. Нужно 10–12 предложений, все 4 пункта плана, вступление и заключение."),
+    h("div", {class:"card3"}, h("p", {style:"font-weight:800"}, t.intro), h("p", null, "Remember to say:"), h("ol", null, t.plan.map(p => h("li", null, p))),
+      h("p", null, "You have to talk continuously.")),
+    stage);
+  micGate(stage, async () => {
+    const ph = h("div", {class:"phase"}); stage.append(ph);
+    const tm = h("p", {class:"timer"}); const skip = h("button", {type:"button", class:"btn"}, "Я готова");
+    ph.append(h("p", {class:"lab"}, "Подготовка: продумай по 2–3 предложения на каждый пункт"), tm, skip);
+    const c = countdown(PREP, s => tm.textContent = mmss(s)); skip.onclick = c.skip; stopAll = c.skip;
+    await c.done;
+    ph.className = "phase rec"; ph.innerHTML = "";
+    const tm2 = h("p", {class:"timer"}); const stop = h("button", {type:"button", class:"btn pink"}, "Закончила");
+    ph.append(h("p", {class:"lab"}, h("span", {class:"dot"}), "Идёт запись — говори"), tm2, stop);
+    const r = startRecording();
+    const c2 = countdown(MONO, s => tm2.textContent = mmss(s)); stop.onclick = c2.skip; stopAll = c2.skip;
+    await c2.done; const blob = await r.stop();
+    ph.remove();
+    const cl = checklist([
+      "Пункт 1 раскрыт (2–3 предложения)", "Пункт 2 раскрыт", "Пункт 3 раскрыт", "Пункт 4 раскрыт",
+      "Получилось 10 предложений или больше",
+      "Есть вступление: I am going to give a talk about…",
+      "Есть заключение: That’s all I wanted to say about…",
+      "Использовала связки: firstly, as for me, moreover, in my opinion",
+      "Почти нет ошибок в грамматике и словах (не больше 4)",
+      "Почти нет ошибок в произношении"], update);
+    const out = h("div");
+    function update(){
+      const v = cl.inputs.map(i => i.checked);
+      const pts = v.slice(0, 4).filter(Boolean).length;
+      let k1 = pts === 4 && v[4] ? 3 : pts >= 3 ? 2 : pts >= 2 ? 1 : 0;
+      const k2 = k1 === 0 ? 0 : (v[5] && v[6] && v[7]) ? 2 : (v[5] || v[6]) ? 1 : 0;
+      const k3 = k1 === 0 ? 0 : (v[8] && v[9]) ? 2 : (v[8] || v[9]) ? 1 : 0;
+      out.innerHTML = ""; out.append(resultCard(t, idx, k1 + k2 + k3, 7, "Содержание " + k1 + "/3 · организация " + k2 + "/2 · язык " + k3 + "/2"));
+    }
+    stage.append(
+      h("h2", null, "Твоя запись"), player(blob), saveBtns(blob, "monologue-" + t.id),
+      h("h2", null, "Проверь себя"), cl.box, out,
+      h("details", null, h("summary", null, "Образец монолога"),
+        h("audio", {controls:true, src:"sp-" + t.id + ".mp3", preload:"none", style:"width:100%;margin-top:10px"}),
+        h("p", {class:"sample", style:"margin-top:10px;font-size:16px;line-height:1.6"}, t.sample)));
+    update();
+  });
+}
+
+function route(){
+  stopAll(); app.innerHTML = "";
+  const id = location.hash.slice(1);
+  const idx = SPEAK.findIndex(x => x.id === id);
+  if (idx < 0) return renderList();
+  const t = SPEAK[idx];
+  ({read:renderRead, interview:renderInterview, mono:renderMono})[t.kind](t, idx);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+<script src="newyear.js"></script>
+</body>
+</html>
