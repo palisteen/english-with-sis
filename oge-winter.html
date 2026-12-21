@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Полный сет ОГЭ: Зима и кино · English with Sis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#FBF7F1; --surface:#FFFFFF; --fg:#22193A; --muted:#625A74; --line:#E7E0EC;
+  --pink:#E2457E; --pink-soft:#FCE6EE; --blue:#3A57E8; --blue-soft:#E6EBFD;
+  --sun:#F2C232; --sun-soft:#FDF3D2; --ok:#16936A; --ok-soft:#DDF4EB; --bad:#C8384A; --bad-soft:#FBE3E6;
+  --display:"Unbounded","Arial Black",Arial,sans-serif; --body:"Nunito","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --ok:#4FD3A3; --ok-soft:#163A30; --bad:#FF7D8C; --bad-soft:#40212A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17122A; --surface:#211A39; --fg:#F4EFFA; --muted:#B5ACC8; --line:#352C52;
+  --pink:#FF6FA3; --pink-soft:#3A1F35; --blue:#8EA2FF; --blue-soft:#232A55;
+  --sun:#F6CE55; --sun-soft:#3A3220; --ok:#4FD3A3; --ok-soft:#163A30; --bad:#FF7D8C; --bad-soft:#40212A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(26px,5.6vw,40px)}
+h2{font-size:clamp(20px,4vw,26px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:var(--blue)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:var(--muted);font-weight:700;text-decoration:none;font-size:15px}
+.top a:hover{color:var(--blue)}
+.hint{color:var(--muted);font-size:15px}
+.lead{color:var(--muted);max-width:65ch}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.name{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+input[type=text]{font:inherit;font-weight:700;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);min-width:0}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.score-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.score-bar{grid-template-columns:repeat(2,1fr)}}
+.scard{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.scard .lbl{font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scard .val{font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue)}
+.scard.total{background:var(--blue);border-color:var(--blue);color:#fff}
+.scard.total .lbl,.scard.total .val{color:#fff}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;font-size:15px;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 16px;transition:background .15s,border-color .15s}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.panel{display:flex;flex-direction:column;gap:20px}
+.panel[hidden]{display:none}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.instr{background:var(--sun-soft);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.5}
+.tag{align-self:flex-start;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.pink{background:var(--pink-soft);color:var(--pink)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.sun{background:var(--sun-soft);color:var(--fg)}
+
+/* Cheat-sheet grids */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.vcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.vcard .en{font-weight:800;color:var(--pink);font-size:16px}
+.vcard .ru{font-weight:700;font-size:14.5px}
+.vcard .ex{color:var(--muted);font-size:13.5px;font-style:italic}
+
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rcard h4{font-size:14px;color:var(--blue)}
+.rcard ul{margin:0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:4px}
+.trap{background:var(--sun-soft);border-radius:14px;padding:12px 15px;font-size:15px}
+.trap b{color:var(--fg)}
+
+/* Reading Task 12 */
+.qlist{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:6px;font-weight:700}
+.rtext{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--blue-soft)}
+.rtext .let{font-family:var(--display);font-size:21px;color:var(--blue);min-width:24px}
+.match{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media (max-width:560px){.match{grid-template-columns:repeat(3,1fr)}}
+.match .q{align-items:center;padding:10px}
+select{font:inherit;font-weight:800;font-size:17px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+
+/* Shared question card */
+.q{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg)}
+.q .n{font-family:var(--display);font-weight:700;color:var(--pink);font-size:14px}
+.q.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q.no{border-color:var(--bad);background:var(--bad-soft)}
+.q label.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;cursor:pointer}
+.q label.opt:hover{background:var(--blue-soft)}
+.tf{display:flex;flex-wrap:wrap;gap:6px}
+.fix{font-weight:800;font-size:14.5px;line-height:1.45}
+.fix:empty{display:none}
+.q.ok .fix{color:var(--ok)}
+.q.no .fix{color:var(--bad)}
+.para{font-size:16.5px;line-height:1.65}
+
+/* Exam inline story inputs (Tasks 20–34) */
+.story{font-size:17px;line-height:2.05;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.gap{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin:0 3px;flex-wrap:nowrap}
+.gap .gnum{font-family:var(--display);font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:6px;padding:2px 6px;line-height:1.2}
+.gap input[type=text]{width:155px;padding:4px 9px;font-size:15.5px;border-radius:10px;border:2px solid var(--line);background:var(--surface)}
+.gap input[type=text].ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.gap input[type=text].no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.gap .base{font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:7px;white-space:nowrap}
+
+.gap-cards{display:grid;grid-template-columns:1fr;gap:8px}
+.gcard{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.gcard.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gcard.no{border-color:var(--bad);background:var(--bad-soft)}
+.gcard-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gcard .ghead{font-family:var(--display);font-size:13px;font-weight:700;color:var(--pink)}
+.gcard .gbase{font-family:var(--display);font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 8px;border-radius:6px}
+.hint-btn{font:inherit;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.hint-btn:hover{border-color:var(--blue);color:var(--blue)}
+.hint-txt{font-size:14px;color:var(--muted);background:var(--sun-soft);padding:8px 12px;border-radius:10px}
+.hint-txt[hidden]{display:none}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:800;border-radius:999px;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--fg);padding:11px 22px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+
+.sec-fb{font-weight:800;font-size:15.5px;padding:12px 16px;border-radius:14px;background:var(--blue-soft);color:var(--fg)}
+.sec-fb:empty{display:none}
+
+.result{background:var(--blue);color:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.result .big{font-family:var(--display);font-size:clamp(36px,7vw,50px);font-weight:800;line-height:1}
+.result .sub{opacity:.92;font-size:15.5px}
+.result .pills{display:flex;flex-wrap:wrap;gap:8px}
+.result .pills span{background:rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px}
+
+footer{color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html">← На главную</a>
+    <span class="hint">Формат ФИПИ и Решу ОГЭ · Задания 12–34</span>
+  </div>
+
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Полный сет ОГЭ: Зима и кино 🎬</h1>
+    <p class="lead">Полноценная тренировка письменной части: <b>Reading (12–19)</b>, <b>Grammar (20–28)</b> и <b>Word Formation (29–34)</b> — всего <b>28 баллов</b>. Сначала загляни во вкладку с лексикой и правилами, потом выполняй разделы. Переключать вкладки можно в любой момент — ответы сохраняются.</p>
+  </header>
+
+  <div class="meta-row">
+    <div class="name">
+      <label for="student-name">Имя для результата:</label>
+      <input type="text" id="student-name" placeholder="Твоё имя">
+    </div>
+    <span class="hint" id="best-banner"></span>
+  </div>
+
+  <div class="score-bar" aria-live="polite">
+    <div class="scard"><span class="lbl">Reading 12–19</span><span class="val" id="sb-read">– / 13</span></div>
+    <div class="scard"><span class="lbl">Grammar 20–28</span><span class="val" id="sb-gram">– / 9</span></div>
+    <div class="scard"><span class="lbl">Words 29–34</span><span class="val" id="sb-wf">– / 6</span></div>
+    <div class="scard total"><span class="lbl">Итого</span><span class="val" id="sb-tot">0 / 28</span></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Разделы варианта">
+    <button type="button" role="tab" id="tab-rules" aria-selected="true" aria-controls="panel-rules">📚 Лексика и правила</button>
+    <button type="button" role="tab" id="tab-read" aria-selected="false" aria-controls="panel-read">📖 Reading (12–19)</button>
+    <button type="button" role="tab" id="tab-gram" aria-selected="false" aria-controls="panel-gram">✍️ Grammar (20–28)</button>
+    <button type="button" role="tab" id="tab-wf" aria-selected="false" aria-controls="panel-wf">🔤 Word Form (29–34)</button>
+  </div>
+
+  <!-- ================= TAB 1: RULES & VOCABULARY ================= -->
+  <section class="panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules">
+    <div class="box">
+      <span class="tag pink">Лексика · 20 ключевых слов</span>
+      <h2>Зимние праздники и кино</h2>
+      <p class="hint">Эти слова помогут и в чтении, и в обсуждении любимого фильма на следующем уроке.</p>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </div>
+
+    <div class="box">
+      <span class="tag blue">Задания 20–28 · шпаргалка</span>
+      <h2>Правила для Grammar</h2>
+      <div class="rule-grid">
+        <div class="rcard">
+          <h4>1. Существительные (множ. число)</h4>
+          <ul>
+            <li><b>Исключения:</b> child → <b>children</b>, man → men, woman → women, foot → feet, tooth → teeth, mouse → mice, person → people.</li>
+            <li>Маркеры множ. числа: <i>many, a lot of, several, two, these, those</i>.</li>
+          </ul>
+        </div>
+        <div class="rcard">
+          <h4>2. Местоимения и числительные</h4>
+          <ul>
+            <li><b>Притяжательные:</b> I → my, he → his, she → her, we → our, they → <b>their</b>.</li>
+            <li><b>Объектные:</b> me, him, her, us, them.</li>
+            <li><b>Порядковые:</b> one → <b>first</b>, two → second, three → third, five → fifth.</li>
+          </ul>
+        </div>
+        <div class="rcard">
+          <h4>3. Степени сравнения</h4>
+          <ul>
+            <li><i>than</i> → сравнительная (<b>-er / more</b>).</li>
+            <li><i>the … in / of / ever</i> → превосходная (<b>the -est / most</b>).</li>
+            <li><b>Исключения:</b> good → better → <b>best</b>; bad → worse → worst.</li>
+          </ul>
+        </div>
+        <div class="rcard">
+          <h4>4. Времена и Пассив</h4>
+          <ul>
+            <li><b>Past Continuous + Past Simple:</b> длинное действие (<b>was/were + V-ing</b>) прервало короткое (<b>V2</b>) после <i>while / when</i>.</li>
+            <li><b>Past Simple Passive:</b> <b>was/were + V3</b> (если подлежащее <i>не само</i> делает действие, маркер <i>by + кем</i>).</li>
+            <li><b>Present Perfect:</b> <b>have/has + V3</b> (маркеры <i>already, just, yet, ever, never</i>).</li>
+            <li><b>1st Conditional:</b> после <b>if / when</b> — только <b>Present Simple</b>, без <i>will</i>!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trap"><b>Главный алгоритм ОГЭ:</b> в заданиях 20–28 часть речи <b>не меняется</b> (глагол остаётся глаголом, прилагательное — прилагательным). Сначала определи время всего текста, потом проверь число (ед. / мн.) и залог (актив / пассив).</div>
+    </div>
+
+    <div class="box">
+      <span class="tag ok">Задания 29–34 · шпаргалка</span>
+      <h2>Правила для Word Formation</h2>
+      <div class="rule-grid">
+        <div class="rcard">
+          <h4>Как определить часть речи по соседям?</h4>
+          <ul>
+            <li><b>a/an/the + ___ + существ.</b> → прилагательное (<i>a traditional dish</i>).</li>
+            <li><b>a/an/the + ___ + предлог/точка</b> → существительное (<i>a lot of happiness</i>).</li>
+            <li><b>very / so / really + ___</b> → прилагательное или наречие.</li>
+            <li><b>глагол + ___</b> → наречие (<i>-ly</i>).</li>
+          </ul>
+        </div>
+        <div class="rcard">
+          <h4>Частые суффиксы и приставки ФИПИ</h4>
+          <ul>
+            <li><b>Прилагательные:</b> <i>-al, -ful, -ive, -able, -ic, -ous, -y</i>.</li>
+            <li><b>Существительные (вещи/чувства):</b> <i>-ness</i> (<b>y → i</b>: happy → <b>happiness</b>!), <i>-tion, -ment</i>.</li>
+            <li><b>Существительные (профессии/люди):</b> <i>-er, -or</i> (direct → <b>director</b>), <i>-ist</i>.</li>
+            <li><b>Отрицательные приставки:</b> <i>un-</i> (unforgettable), <i>im-, in-, dis-</i>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="go-read">Перейти к Reading →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: READING 12–19 ================= -->
+  <section class="panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read" hidden>
+    <div class="box">
+      <span class="tag blue">Задание 12 · 6 баллов</span>
+      <h2>Holiday Movies &amp; Winter Cinema</h2>
+      <p class="instr">Вы проводите информационный поиск в ходе выполнения проектной работы. Определите, в каком из текстов <b>A–F</b> содержатся ответы на вопросы <b>1–7</b>. Один из вопросов останется без ответа. Под каждой буквой текста выберите номер вопроса.</p>
+      <h3>Questions</h3>
+      <ol class="qlist" id="r12-questions"></ol>
+      <h3>Texts</h3>
+      <div id="r12-texts" style="display:flex;flex-direction:column;gap:10px"></div>
+      <h3>Ответы</h3>
+      <div class="match" id="r12-match"></div>
+      <div class="actions">
+        <button type="button" class="btn pink" id="check-r12">Проверить задание 12</button>
+      </div>
+      <div class="sec-fb" id="fb-r12" aria-live="polite"></div>
+    </div>
+
+    <div class="box">
+      <span class="tag ok">Задания 13–19 · 7 баллов</span>
+      <h2>The Winter Film Club</h2>
+      <p class="instr">Прочитайте текст. Определите, какие из утверждений <b>13–19</b> соответствуют содержанию текста (<b>1 — True</b>), какие не соответствуют (<b>2 — False</b>) и о чём в тексте не сказано, то есть на основании текста нельзя дать ни положительного, ни отрицательного ответа (<b>3 — Not stated</b>).</p>
+      <div id="r13-text" style="display:flex;flex-direction:column;gap:10px"></div>
+      <h3>Statements</h3>
+      <div id="r13-items" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div class="actions">
+        <button type="button" class="btn pink" id="check-r13">Проверить задания 13–19</button>
+      </div>
+      <div class="sec-fb" id="fb-r13" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: GRAMMAR 20–28 ================= -->
+  <section class="panel" id="panel-gram" role="tabpanel" aria-labelledby="tab-gram" hidden>
+    <div class="box">
+      <span class="tag blue">Задания 20–28 · 9 баллов</span>
+      <h2>A New Year Surprise</h2>
+      <p class="instr">Прочитайте приведённый ниже текст. Преобразуйте слова, напечатанные заглавными буквами в конце строк, обозначенных номерами <b>20–28</b>, так, чтобы они грамматически соответствовали содержанию текста. Заполните пропуски полученными словами. Каждый пропуск соответствует отдельному заданию 20–28.</p>
+      <div class="story" id="gram-story"></div>
+      <h3>Подсказки и разбор по пропускам</h3>
+      <div class="gap-cards" id="gram-cards"></div>
+      <div class="actions">
+        <button type="button" class="btn pink" id="check-gram">Проверить грамматику (20–28)</button>
+      </div>
+      <div class="sec-fb" id="fb-gram" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: WORD FORMATION 29–34 ================= -->
+  <section class="panel" id="panel-wf" role="tabpanel" aria-labelledby="tab-wf" hidden>
+    <div class="box">
+      <span class="tag pink">Задания 29–34 · 6 баллов</span>
+      <h2>Why We Love Holiday Movies</h2>
+      <p class="instr">Прочитайте приведённый ниже текст. Преобразуйте слова, напечатанные заглавными буквами в конце строк, обозначенных номерами <b>29–34</b>, так, чтобы они грамматически и лексически соответствовали содержанию текста. Заполните пропуски полученными словами. Каждый пропуск соответствует отдельному заданию 29–34.</p>
+      <div class="story" id="wf-story"></div>
+      <h3>Подсказки и разбор по пропускам</h3>
+      <div class="gap-cards" id="wf-cards"></div>
+      <div class="actions">
+        <button type="button" class="btn pink" id="check-wf">Проверить словообразование (29–34)</button>
+      </div>
+      <div class="sec-fb" id="fb-wf" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= UNIFIED SUMMARY RESULT ================= -->
+  <div id="final-result" aria-live="polite"></div>
+
+  <div class="actions" style="justify-content:flex-end">
+    <button type="button" class="btn" id="reset-all">Начать всё заново</button>
+  </div>
+
+  <footer>Составлено в формате заданий ФИПИ и Решу ОГЭ · English with Sis</footer>
+</div>
+
+<script>
+(function(){
+  const VOCAB = [
+    ["rom-com", "романтическая комедия", "We picked a British rom-com for Friday."],
+    ["family comedy", "семейная комедия", "Home Alone is a famous family comedy."],
+    ["animated film", "мультфильм", "Klaus is a heartwarming animated film."],
+    ["the plot", "сюжет", "The plot is easy to follow with subtitles."],
+    ["main character", "главный герой", "The main character learns to be kind."],
+    ["setting", "место и время действия", "Snowy London is a cosy setting."],
+    ["soundtrack", "саундтрек", "The soundtrack puts me in a festive mood."],
+    ["worth watching", "стоит посмотреть", "This movie is definitely worth watching!"],
+    ["heartwarming", "душевный, тёплый", "It’s a heartwarming story about friendship."],
+    ["holiday classic", "новогодняя классика", "People re-watch holiday classics every year."],
+    ["gingerbread", "имбирное печенье", "She baked homemade gingerbread."],
+    ["resolution", "новогоднее обещание", "My resolution is to read more in English."],
+    ["exchange gifts", "обмениваться подарками", "We exchange gifts on New Year’s Eve."],
+    ["wrap / unwrap", "упаковать / распаковать", "Kids love unwrapping presents."],
+    ["thoughtful gift", "продуманный подарок", "A handmade album is a thoughtful gift."],
+    ["cozy / cosy", "уютный", "We had a cosy evening with hot cocoa."],
+    ["subtitles", "субтитры", "Watch movies with English subtitles."],
+    ["director", "режиссёр", "The director spent five years on this film."],
+    ["unforgettable", "незабываемый", "It was an unforgettable winter trip."],
+    ["look forward to", "с нетерпением ждать (+ -ing)", "I look forward to seeing you next week."]
+  ];
+
+  const R12 = {
+    questions: [
+      "Why do people enjoy re-watching old holiday films?",
+      "Which movie takes place in two different countries?",
+      "How can films help teenagers learn English?",
+      "Why do cinemas decorate their halls in December?",
+      "What makes an animated film popular with adults?",
+      "Which film is about a boy protecting his home?",
+      "How do filmmakers create fake snow for movies?"
+    ],
+    texts: [
+      "Psychologists explain that watching a familiar movie in December feels like meeting an old friend. Because viewers already know the ending, they do not feel stressed. Instead, the predictable plot, soft music and bright lights help the brain relax after a long and busy year at school or work.",
+      "In the 2006 romantic comedy The Holiday, two women decide to swap homes for two weeks before Christmas. One leaves her sunny modern house in Los Angeles, while the other flies to a tiny snow-covered cottage in the English countryside. This contrast between warm California and snowy Britain makes the film visually unforgettable.",
+      "Holiday movies often use clear everyday dialogues, simple jokes and slow emotional scenes. Teachers recommend turning on English subtitles instead of Russian ones. That way you hear how native speakers pronounce words, remember natural phrases like “make a wish” and improve your listening speed without feeling bored.",
+      "Home Alone, released in 1990, remains one of the most famous family comedies in history. Eight-year-old Kevin is accidentally left behind when his huge family flies to Paris. He must protect his house from two clumsy burglars using clever homemade traps, turning a scary situation into pure laughter.",
+      "Making winter magic on a film set is surprisingly hard, especially when shooting takes place in July. Today crews rarely wait for real weather. Instead, they cover streets with tiny pieces of biodegradable paper, special foam or salt-based crystals that look soft on camera and do not melt under hot studio lights.",
+      "Modern cartoons such as Klaus are not created only for small children. Filmmakers add clever humour, beautiful hand-drawn art and deep messages about kindness and friendship. As a result, parents and teenagers often laugh and cry at the same scenes, making animated movies a great choice for a family evening."
+    ],
+    key: [1, 2, 3, 6, 7, 5],
+    extra: 4
+  };
+
+  const R13 = {
+    paragraphs: [
+      "Last November, fifteen-year-old Maya Green noticed that many students at her school spent December evenings alone in front of their phones. She wanted to change that, so she asked the local library if she could start a small Winter Film Club for teenagers.",
+      "The librarian, Mr. Carter, loved the idea and offered a quiet reading room with a big projector on Friday nights. “We only had one rule,” Maya laughs. “Everyone had to put their phone in a basket near the door until the movie ended.”",
+      "At the first meeting, only nine people came, and they watched a classic 1990s comedy with English subtitles. Maya chose films that were funny and warm rather than scary, because she wanted everyone to feel comfortable. She also brought a thermos of hot chocolate and a box of biscuits paid for with her own pocket money.",
+      "By the middle of December, more than thirty teenagers were signing up every week, so the club had to move to the library’s main hall. After each film, the group spent twenty minutes discussing their favourite scene, the funniest character and the best song from the soundtrack.",
+      "Maya admits she was nervous about speaking in front of strangers at first, especially because she used to be very shy. However, by the New Year she had made five close friends and even started a small online poll where club members voted for the next movie.",
+      "The library director was so impressed that she invited Maya to run the club throughout the spring too. “Next term we’ll show documentaries and adventure films,” Maya says proudly. “I never imagined that one projector and a few cups of cocoa could bring so many people together.”"
+    ],
+    items: [
+      ["Maya started the film club at her school gym.", 2, "Клуб открылся в местной библиотеке: “asked the local library”."],
+      ["Members were allowed to check their phones during the film.", 2, "Телефоны клали в корзину у двери до конца фильма: “put their phone in a basket… until the movie ended”."],
+      ["The first film was watched with English subtitles.", 1, "“…watched a classic 1990s comedy with English subtitles.”"],
+      ["The library paid for the hot chocolate and biscuits.", 2, "Майя купила их на свои карманные деньги: “paid for with her own pocket money”."],
+      ["Most students preferred horror films over comedies.", 3, "О том, какие жанры предпочитало большинство учеников, в тексте не сказано (сказано только, что выбирала сама Майя)."],
+      ["Maya used to feel shy speaking in front of people she didn’t know.", 1, "“…nervous about speaking in front of strangers… she used to be very shy.”"],
+      ["Maya’s brother helped her create the online poll.", 3, "Про брата Майи в тексте вообще ничего не упоминается."]
+    ]
+  };
+
+  const GRAM = [
+    {
+      num: 20, base: "CHILD", answers: ["children"],
+      hint: "Множественное число существительного (исключение!)",
+      why: "После «Many» нужно множественное число. «child» — исключение → children."
+    },
+    {
+      num: 21, base: "DECORATE", answers: ["were decorating"],
+      hint: "Длительное действие в прошлом, которое прервало короткое (Past Continuous)",
+      why: "«While we ___ …, the doorbell rang» — фоновое длительное действие → were decorating."
+    },
+    {
+      num: 22, base: "ONE", answers: ["first"],
+      hint: "Порядковое числительное после артикля «the»",
+      why: "«the ___ time» → порядковое числительное от one → first."
+    },
+    {
+      num: 23, base: "GOOD", answers: ["best"],
+      hint: "Превосходная степень сравнения прилагательного (исключение!)",
+      why: "«the ___ … in the world» → превосходная степень от good → best."
+    },
+    {
+      num: 24, base: "MAKE", answers: ["was made"],
+      hint: "Страдательный залог в прошлом (Past Simple Passive, ед. ч.)",
+      why: "Звезда сама себя не сделала + есть «by my grandfather in 1998» → was made."
+    },
+    {
+      num: 25, base: "THEY", answers: ["their"],
+      hint: "Притяжательное местоимение перед существительным",
+      why: "Перед «favourite holiday memories» нужно «их» → their."
+    },
+    {
+      num: 26, base: "NOT KNOW", answers: ["did not know", "didn't know"],
+      hint: "Отрицание в Past Simple (рассказ идёт в прошлом)",
+      why: "В Past Simple отрицание строится с did not / didn't + V1 → didn't know."
+    },
+    {
+      num: 27, base: "WATCH", answers: ["have watched", "'ve watched"],
+      hint: "Present Perfect (маркер «already» + результат к настоящему моменту)",
+      why: "«five times already» в прямой речи → Present Perfect: have watched."
+    },
+    {
+      num: 28, base: "CHOOSE", answers: ["choose"],
+      hint: "Условное предложение 1-го типа (If + Present Simple, … will + V1)",
+      why: "После «If» в 1st Conditional никогда не ставим will → Present Simple: choose."
+    }
+  ];
+
+  const WF = [
+    {
+      num: 29, base: "TRADITION", answers: ["traditional"],
+      hint: "Нужно прилагательное (a ___ evening)",
+      why: "Перед существительным «evening» нужно прилагательное: tradition + -al → traditional."
+    },
+    {
+      num: 30, base: "WONDER", answers: ["wonderful"],
+      hint: "Нужно прилагательное (a ___ mood)",
+      why: "Суффикс -ful образует прилагательное: wonder → wonderful."
+    },
+    {
+      num: 31, base: "DIRECT", answers: ["director"],
+      hint: "Нужно существительное — человек/профессия (the ___)",
+      why: "Режиссёр фильма: direct + -or → director."
+    },
+    {
+      num: 32, base: "CREATE", answers: ["creative"],
+      hint: "Нужно прилагательное (a ___ team)",
+      why: "Перед «team» нужно прилагательное: create → creative."
+    },
+    {
+      num: 33, base: "FORGET", answers: ["unforgettable"],
+      hint: "Отрицательное прилагательное: «незабываемый» (приставка + суффикс!)",
+      why: "un- + forget + t + -able → unforgettable (обрати внимание на удвоение t!)."
+    },
+    {
+      num: 34, base: "HAPPY", answers: ["happiness"],
+      hint: "Нужно существительное после «a lot of» (не забудь y → i!)",
+      why: "happy + -ness, буква y меняется на i → happiness."
+    }
+  ];
+
+  const LET = ["A","B","C","D","E","F"];
+  const TFNS = ["True","False","Not stated"];
+  const KEY_BEST = "ews-oge-winter";
+
+  const state = { r12: null, r13: null, gram: null, wf: null };
+
+  function store(k, v){
+    try {
+      if (v === undefined) return JSON.parse(localStorage.getItem(k));
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch(e){ return null; }
+  }
+  function norm(s){
+    return (s || "").trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ");
+  }
+  function h(tag, attrs, ...kids){
+    const e = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)){
+      if (k === "class") e.className = v;
+      else if (k in e) e[k] = v;
+      else e.setAttribute(k, v);
+    }
+    kids.flat().forEach(k => k != null && e.append(k));
+    return e;
+  }
+
+  // Name & best score banner
+  const nameIn = document.getElementById("student-name");
+  nameIn.value = store("ews-name") || "";
+  nameIn.addEventListener("input", () => store("ews-name", nameIn.value.trim()));
+
+  function renderBestBanner(){
+    const b = store(KEY_BEST);
+    document.getElementById("best-banner").textContent = b ? "Лучший результат: " + b.best + " / 28" : "";
+  }
+  renderBestBanner();
+
+  // Tabs (non-destructive: only toggles hidden)
+  const tabs = ["rules", "read", "gram", "wf"];
+  function showTab(name){
+    tabs.forEach(t => {
+      const btn = document.getElementById("tab-" + t);
+      const pnl = document.getElementById("panel-" + t);
+      const active = t === name;
+      btn.setAttribute("aria-selected", String(active));
+      pnl.hidden = !active;
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabs.forEach(t => document.getElementById("tab-" + t).addEventListener("click", () => showTab(t)));
+  document.getElementById("go-read").addEventListener("click", () => showTab("read"));
+
+  // Build Tab 1 vocab
+  const vg = document.getElementById("vocab-grid");
+  VOCAB.forEach(([en, ru, ex]) => {
+    vg.append(h("div", {class:"vcard"},
+      h("span", {class:"en"}, en),
+      h("span", {class:"ru"}, ru),
+      h("span", {class:"ex"}, ex)));
+  });
+
+  // Build Tab 2 Reading 12
+  const r12q = document.getElementById("r12-questions");
+  R12.questions.forEach(q => r12q.append(h("li", null, q)));
+  const r12t = document.getElementById("r12-texts");
+  R12.texts.forEach((tx, i) => r12t.append(h("div", {class:"rtext"}, h("b", {class:"let"}, LET[i]), h("p", null, tx))));
+  const r12m = document.getElementById("r12-match");
+  const r12sels = LET.map((L, i) => {
+    const s = h("select", {"aria-label":"Текст " + L}, h("option", {value:""}, "–"));
+    for (let n = 1; n <= 7; n++) s.append(h("option", {value:String(n)}, String(n)));
+    return s;
+  });
+  const r12cells = r12sels.map((s, i) => h("div", {class:"q"}, h("span", {class:"n"}, LET[i]), s, h("span", {class:"fix"})));
+  r12cells.forEach(c => r12m.append(c));
+
+  // Build Tab 2 Reading 13–19
+  const r13t = document.getElementById("r13-text");
+  R13.paragraphs.forEach(p => r13t.append(h("p", {class:"para"}, p)));
+  const r13i = document.getElementById("r13-items");
+  const r13blocks = R13.items.map(([stmt], i) => {
+    const n = 13 + i;
+    const opts = TFNS.map((lab, j) => h("label", {class:"opt"}, h("input", {type:"radio", name:"r13q" + n, value:String(j + 1)}), (j + 1) + " — " + lab));
+    const blk = h("div", {class:"q"}, h("span", {class:"n"}, String(n)), h("p", {style:"font-weight:700"}, stmt), h("div", {class:"tf"}, opts), h("p", {class:"fix"}));
+    r13i.append(blk);
+    return blk;
+  });
+
+  // Helper to build inline gap story
+  function makeGap(item, inputsMap){
+    const inp = h("input", {type:"text", autocomplete:"off", autocapitalize:"none", spellcheck:false, "aria-label":"Пропуск " + item.num + " (" + item.base + ")", placeholder:"..."});
+    inputsMap[item.num] = inp;
+    return h("span", {class:"gap"},
+      h("span", {class:"gnum"}, String(item.num)),
+      inp,
+      h("span", {class:"base"}, item.base));
+  }
+
+  function makeGapCards(items, containerId){
+    const c = document.getElementById(containerId);
+    const map = {};
+    items.forEach(it => {
+      const hintTxt = h("div", {class:"hint-txt", hidden:true}, "Подсказка: " + it.hint);
+      const hintBtn = h("button", {type:"button", class:"hint-btn"}, "Подсказка");
+      hintBtn.onclick = () => { hintTxt.hidden = !hintTxt.hidden; hintBtn.textContent = hintTxt.hidden ? "Подсказка" : "Скрыть"; };
+      const fix = h("div", {class:"fix"});
+      const card = h("div", {class:"gcard"},
+        h("div", {class:"gcard-top"},
+          h("div", {style:"display:flex;gap:8px;align-items:center"}, h("span", {class:"ghead"}, "Задание " + it.num), h("span", {class:"gbase"}, it.base)),
+          hintBtn),
+        hintTxt,
+        fix);
+      c.append(card);
+      map[it.num] = { card, fix };
+    });
+    return map;
+  }
+
+  // Build Tab 3 Grammar story (20–28)
+  const gramInputs = {};
+  const gStory = document.getElementById("gram-story");
+  gStory.append(
+    "Every December, the small park near our house turns into a winter fairytale. Many ", makeGap(GRAM[0], gramInputs), " skate on the frozen pond while their parents drink hot tea. ",
+    "Yesterday evening was truly special. While we ", makeGap(GRAM[1], gramInputs), " the living room, the doorbell suddenly rang! ",
+    "It was our cousin Alice from Saint Petersburg. It was the ", makeGap(GRAM[2], gramInputs), " time she visited us in winter, and we were so excited. ",
+    "She brought a big red box with the ", makeGap(GRAM[3], gramInputs), " homemade gingerbread I had ever tasted! ",
+    "After dinner, Alice admired our tree and especially the wooden star at the top. It ", makeGap(GRAM[4], gramInputs), " by my grandfather in 1998. ",
+    "We sat near the window, and everyone shared ", makeGap(GRAM[5], gramInputs), " favourite holiday memories. ",
+    "Then it was time for a movie night. At first I ", makeGap(GRAM[6], gramInputs), " which film to turn on. ",
+    "“Let’s watch something new!” Alice smiled. “We ", makeGap(GRAM[7], gramInputs), " Home Alone five times already!” ",
+    "She was right. If we ", makeGap(GRAM[8], gramInputs), " a new comedy tonight, everyone will enjoy it."
+  );
+  const gramCards = makeGapCards(GRAM, "gram-cards");
+
+  // Build Tab 4 Word Formation story (29–34)
+  const wfInputs = {};
+  const wfStory = document.getElementById("wf-story");
+  wfStory.append(
+    "In many families, watching a holiday film together is a ", makeGap(WF[0], wfInputs), " evening activity every December. ",
+    "Bright lights, snowy streets and cheerful music instantly create a ", makeGap(WF[1], wfInputs), " mood at home. ",
+    "Of course, making a great winter movie is not easy. A good ", makeGap(WF[2], wfInputs), " knows how to mix humour, warm emotions and a little bit of magic. ",
+    "Behind the camera, a very ", makeGap(WF[3], wfInputs), " team builds cosy sets, designs festive costumes and writes memorable songs. ",
+    "When all these details come together, the result is an ", makeGap(WF[4], wfInputs), " story that viewers love for decades. ",
+    "Most importantly, holiday comedies remind us that giving kindness to others brings real ", makeGap(WF[5], wfInputs), "."
+  );
+  const wfCards = makeGapCards(WF, "wf-cards");
+
+  // Scoring & summary updater
+  function updateSummary(){
+    const r = (state.r12 === null && state.r13 === null) ? null : (state.r12 || 0) + (state.r13 || 0);
+    document.getElementById("sb-read").textContent = (r === null ? "–" : r) + " / 13";
+    document.getElementById("sb-gram").textContent = (state.gram === null ? "–" : state.gram) + " / 9";
+    document.getElementById("sb-wf").textContent = (state.wf === null ? "–" : state.wf) + " / 6";
+    const total = (state.r12 || 0) + (state.r13 || 0) + (state.gram || 0) + (state.wf || 0);
+    document.getElementById("sb-tot").textContent = total + " / 28";
+
+    const anyDone = state.r12 !== null || state.r13 !== null || state.gram !== null || state.wf !== null;
+    const allDone = state.r12 !== null && state.r13 !== null && state.gram !== null && state.wf !== null;
+    const fin = document.getElementById("final-result");
+    if (!anyDone){ fin.innerHTML = ""; return; }
+
+    if (allDone){
+      const prev = store(KEY_BEST);
+      const best = Math.max(total, prev ? prev.best : 0);
+      store(KEY_BEST, { best, max: 28 });
+      renderBestBanner();
+    }
+
+    const name = store("ews-name") || "";
+    const d = new Date();
+    const msg = !allDone
+      ? "Отличное начало! Пройди оставшиеся разделы, чтобы получить итоговый балл из 28."
+      : total >= 25 ? "Огонь! Это уверенный уровень на оценку «5»!"
+      : total >= 20 ? "Очень сильный результат! Посмотри разбор ошибок и будет ещё выше."
+      : "Хорошая тренировка! Загляни в подсказки и правила — в следующий раз балл вырастет.";
+
+    fin.innerHTML = "";
+    fin.append(h("div", {class:"result"},
+      h("p", {class:"sub"}, (name ? name + " · " : "") + "Полный сет ОГЭ: Зима и кино · " + d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"})),
+      h("p", {class:"big"}, total + " / 28"),
+      h("div", {class:"pills"},
+        h("span", null, "Reading: " + (r === null ? "–" : r) + " / 13"),
+        h("span", null, "Grammar: " + (state.gram === null ? "–" : state.gram) + " / 9"),
+        h("span", null, "Word Form: " + (state.wf === null ? "–" : state.wf) + " / 6")),
+      h("p", {class:"sub"}, msg)));
+  }
+
+  // Check buttons
+  document.getElementById("check-r12").onclick = () => {
+    let okCount = 0;
+    r12sels.forEach((s, i) => {
+      const ok = Number(s.value) === R12.key[i];
+      if (ok) okCount++;
+      r12cells[i].className = "q " + (ok ? "ok" : "no");
+      r12cells[i].querySelector(".fix").textContent = ok ? "верно" : "ответ: " + R12.key[i];
+    });
+    state.r12 = okCount;
+    document.getElementById("fb-r12").textContent = "Задание 12: " + okCount + " / 6. Лишний вопрос: " + R12.extra + " — " + R12.questions[R12.extra - 1];
+    updateSummary();
+  };
+
+  document.getElementById("check-r13").onclick = () => {
+    let okCount = 0;
+    R13.items.forEach(([, ans, why], i) => {
+      const picked = r13blocks[i].querySelector("input:checked");
+      const ok = picked && Number(picked.value) === ans;
+      if (ok) okCount++;
+      r13blocks[i].className = "q " + (ok ? "ok" : "no");
+      r13blocks[i].querySelector(".fix").textContent = (ok ? "Верно. " : "Правильный ответ: " + ans + " — " + TFNS[ans - 1] + ". ") + why;
+    });
+    state.r13 = okCount;
+    document.getElementById("fb-r13").textContent = "Задания 13–19: " + okCount + " / 7.";
+    updateSummary();
+  };
+
+  function checkGapSection(items, inputs, cards, stateKey, fbId, title){
+    let okCount = 0;
+    items.forEach(it => {
+      const val = norm(inputs[it.num].value);
+      const ok = it.answers.some(a => norm(a) === val);
+      if (ok) okCount++;
+      inputs[it.num].className = ok ? "ok" : "no";
+      cards[it.num].card.className = "gcard " + (ok ? "ok" : "no");
+      cards[it.num].fix.textContent = (ok ? "Верно! " : "Правильный ответ: " + it.answers[0] + ". ") + it.why;
+    });
+    state[stateKey] = okCount;
+    document.getElementById(fbId).textContent = title + ": " + okCount + " / " + items.length + ".";
+    updateSummary();
+  }
+
+  document.getElementById("check-gram").onclick = () => checkGapSection(GRAM, gramInputs, gramCards, "gram", "fb-gram", "Грамматика (20–28)");
+  document.getElementById("check-wf").onclick = () => checkGapSection(WF, wfInputs, wfCards, "wf", "fb-wf", "Словообразование (29–34)");
+
+  // Reset all
+  const resetBtn = document.getElementById("reset-all");
+  resetBtn.onclick = () => {
+    if (!resetBtn.dataset.sure){
+      resetBtn.dataset.sure = "1";
+      resetBtn.textContent = "Точно сбросить все ответы? Нажми ещё раз";
+      return;
+    }
+    delete resetBtn.dataset.sure;
+    resetBtn.textContent = "Начать всё заново";
+    state.r12 = state.r13 = state.gram = state.wf = null;
+    r12sels.forEach((s, i) => { s.value = ""; r12cells[i].className = "q"; r12cells[i].querySelector(".fix").textContent = ""; });
+    r13blocks.forEach(b => { b.className = "q"; b.querySelector(".fix").textContent = ""; const c = b.querySelector("input:checked"); if (c) c.checked = false; });
+    [...GRAM, ...WF].forEach(it => {
+      const inp = gramInputs[it.num] || wfInputs[it.num];
+      const crd = gramCards[it.num] || wfCards[it.num];
+      inp.value = ""; inp.className = "";
+      crd.card.className = "gcard"; crd.fix.textContent = "";
+    });
+    ["fb-r12", "fb-r13", "fb-gram", "fb-wf"].forEach(id => { document.getElementById(id).textContent = ""; });
+    updateSummary();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+})();
+</script>
+<script src="newyear.js"></script>
+</body>
+</html>
