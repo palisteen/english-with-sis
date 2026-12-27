@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New Year Arcade: Beat MADMAX · English with Sis</title>
+<title>New Year Quiz Show · English with Sis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
+[hidden]{display:none !important}
 :root{
   --bg:#130D26;
-  --bg-2:#191133;
   --surface:#20173B;
   --surface-2:#2A1F4B;
   --fg:#F7F2FF;
@@ -57,7 +57,7 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balan
 p{margin:0}
 a{color:var(--blue)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Top bar */
 .topbar{
@@ -111,12 +111,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   color:var(--mint);
 }
 
-/* Hero & Scoreboard */
-.hero{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
+/* Hero */
+.hero{display:flex;flex-direction:column;gap:6px}
 .eyebrow{
   font-family:var(--display);
   font-size:11.5px;
@@ -130,90 +126,148 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   letter-spacing:-.01em;
 }
 .hero h1 span{color:var(--gold)}
-.hero .lead{color:var(--muted);font-size:15.5px;max-width:70ch}
+.hero .lead{color:var(--muted);font-size:15.5px;max-width:72ch}
 
-.scoreboard{
+/* Players panel */
+.players-panel{
   background:linear-gradient(135deg, #211642 0%, #17102E 100%);
   border:2px solid var(--line);
   border-radius:22px;
-  padding:16px 20px;
+  padding:16px 18px;
   display:flex;
   flex-direction:column;
   gap:12px;
   box-shadow:0 12px 30px rgba(0,0,0,.32);
-  transition:border-color .25s, box-shadow .25s;
 }
-.scoreboard.beaten{
-  border-color:var(--gold);
-  box-shadow:0 0 0 1px rgba(246,206,85,.35), 0 0 28px rgba(246,206,85,.22);
-}
-.sb-row{
+.pp-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:14px;
+  gap:12px;
   flex-wrap:wrap;
 }
-.sb-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.sb-label{
+.pp-title{
   font-family:var(--display);
-  font-size:11px;
+  font-size:12px;
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--muted);
-  display:block;
 }
-.sb-num{
-  font-family:var(--display);
-  font-size:clamp(24px,4vw,34px);
+.add-form{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.add-input{
+  font:inherit;
+  font-weight:700;
+  font-size:14.5px;
+  padding:8px 13px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--fg);
+  width:210px;
+}
+.add-btn{
   font-weight:800;
-  line-height:1.1;
+  font-size:14px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:2px solid var(--mint);
+  background:var(--mint-soft);
+  color:var(--mint);
 }
-.sb-num.gold{color:var(--gold)}
-.sb-num.mint{color:var(--mint)}
-.adjust{display:flex;gap:6px}
+.add-btn:hover:not(:disabled){background:var(--mint);color:#0E231D}
+.add-btn:disabled{opacity:.45;cursor:default}
+
+.players-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:10px;
+}
+.pcard{
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .2s;
+}
+.pcard.leader{border-color:var(--gold);box-shadow:0 0 18px rgba(246,206,85,.18)}
+.pcard-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+.pname-wrap{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  flex:1;
+}
+.pdot{width:12px;height:12px;border-radius:50%;flex:none}
+.pname{
+  font-weight:800;
+  font-size:15.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rename-in{
+  font:inherit;
+  font-weight:800;
+  font-size:14.5px;
+  padding:3px 8px;
+  border-radius:8px;
+  border:1.5px solid var(--gold);
+  background:var(--bg);
+  color:var(--fg);
+  width:100%;
+  min-width:0;
+}
+.picon-btn{
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  border-radius:8px;
+  padding:2px 6px;
+  font-size:13.5px;
+  line-height:1.2;
+}
+.picon-btn:hover:not(:disabled){color:var(--fg);border-color:var(--line);background:rgba(255,255,255,.05)}
+.picon-btn.del:hover:not(:disabled){color:var(--bad)}
+.picon-btn:disabled{opacity:.3;cursor:default}
+.pcard-bot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.pscore{
+  font-family:var(--display);
+  font-size:24px;
+  font-weight:800;
+  line-height:1;
+}
+.adjust{display:flex;gap:5px}
 .adj-btn{
   font-family:var(--display);
-  font-size:12px;
+  font-size:11px;
   font-weight:700;
-  padding:6px 10px;
-  border-radius:10px;
+  padding:5px 8px;
+  border-radius:9px;
   border:1.5px solid var(--line);
   background:var(--surface-2);
   color:var(--fg);
 }
 .adj-btn:hover{border-color:var(--pink);color:var(--pink)}
 .adj-btn.plus:hover{border-color:var(--mint);color:var(--mint)}
-.beat-badge{
-  display:none;
-  font-family:var(--display);
-  font-size:11px;
-  font-weight:800;
-  padding:5px 10px;
-  border-radius:999px;
-  background:var(--gold);
-  color:#1E132E;
-  letter-spacing:.04em;
-}
-.scoreboard.beaten .beat-badge{display:inline-flex;align-items:center;gap:4px}
-.bar-wrap{
-  height:12px;
-  border-radius:999px;
-  background:#110B22;
-  border:1px solid var(--line);
-  overflow:hidden;
-}
-.bar-fill{
-  height:100%;
-  width:0%;
-  border-radius:999px;
-  background:linear-gradient(90deg, var(--pink), var(--blue), var(--mint));
-  transition:width .35s ease;
-}
-.scoreboard.beaten .bar-fill{
-  background:linear-gradient(90deg, var(--mint), var(--gold));
-}
-.sb-hint{font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 /* 5x5 Jeopardy board */
 .board-scroll{overflow-x:auto;padding-bottom:6px}
@@ -234,14 +288,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   align-items:center;
   justify-content:center;
   gap:4px;
-  min-height:76px;
+  min-height:80px;
 }
 .cat-head .ico{font-size:22px;line-height:1}
 .cat-head .nm{
   font-family:var(--display);
-  font-size:12px;
+  font-size:11.5px;
   font-weight:700;
-  letter-spacing:.03em;
+  letter-spacing:.02em;
   color:var(--fg);
 }
 .cat-head[data-cat="0"]{border-color:#FF6FA366}
@@ -257,7 +311,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   align-items:center;
   justify-content:center;
   gap:5px;
-  min-height:84px;
+  min-height:86px;
   padding:12px 10px;
   border-radius:16px;
   background:linear-gradient(160deg, #271D49 0%, #1C1438 100%);
@@ -279,17 +333,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   gap:4px;
   align-items:center;
   justify-content:center;
+  flex-wrap:wrap;
   min-height:18px;
 }
 .tbadge{
   font-family:var(--body);
-  font-size:11px;
+  font-size:10.5px;
   font-weight:800;
   padding:1px 7px;
   border-radius:999px;
   letter-spacing:.02em;
 }
 .tbadge.vid{background:var(--blue-soft);color:var(--blue)}
+.tbadge.mc{background:var(--mint-soft);color:var(--mint)}
 .tbadge.lucky{background:var(--gold-soft);color:var(--gold)}
 .tbadge.tmr{background:var(--pink-soft);color:var(--pink)}
 .tile.lucky-tile:not(.done){border-color:rgba(246,206,85,.5)}
@@ -304,7 +360,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .tile.done.half{border-color:rgba(246,206,85,.45);color:var(--gold)}
 .tile.done.zero{border-color:rgba(255,107,123,.35);color:var(--bad)}
 .tile.done:hover{border-color:var(--line);color:var(--fg)}
-.tile.done .sub-st{font-family:var(--body);font-size:12px;font-weight:700;opacity:.9}
+.tile.done .sub-st{font-family:var(--body);font-size:11.5px;font-weight:700;opacity:.92}
 
 .board-footer{
   display:flex;
@@ -314,14 +370,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   flex-wrap:wrap;
   padding-top:4px;
 }
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);align-items:center}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);align-items:center}
 
 /* Modal & Results Overlay */
 .overlay{
   position:fixed;
   inset:0;
   z-index:80;
-  background:rgba(10,7,22,.82);
+  background:rgba(10,7,22,.84);
   backdrop-filter:blur(6px);
   display:flex;
   align-items:center;
@@ -329,19 +385,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   padding:16px;
   overflow-y:auto;
 }
-.overlay[hidden]{display:none}
 .modal{
   width:100%;
-  max-width:740px;
+  max-width:760px;
   max-height:92vh;
   overflow-y:auto;
   background:linear-gradient(180deg, #241944 0%, #191133 100%);
   border:2px solid var(--line);
   border-radius:26px;
-  padding:24px;
+  padding:22px;
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:14px;
   box-shadow:0 24px 70px rgba(0,0,0,.55);
   animation:popIn .18s ease-out;
 }
@@ -353,7 +408,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   gap:12px;
   flex-wrap:wrap;
 }
-.m-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.m-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .chip{
   font-family:var(--display);
   font-size:11px;
@@ -366,6 +421,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .chip.cat{background:var(--pink-soft);color:var(--pink)}
 .chip.pts{background:var(--gold-soft);color:var(--gold)}
 .chip.lucky{background:var(--gold);color:#1E132E}
+.chip.mc{background:var(--mint-soft);color:var(--mint)}
 .close-x{
   width:38px;height:38px;
   border-radius:50%;
@@ -378,20 +434,59 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .close-x:hover{border-color:var(--pink);color:var(--pink)}
 
 .prompt{
-  font-size:clamp(19px,3vw,24px);
+  font-size:clamp(18px,2.8vw,22px);
   font-weight:800;
   line-height:1.38;
   color:var(--fg);
 }
 .ru-tip{
-  font-size:14.5px;
+  font-size:14px;
   color:var(--muted);
   background:rgba(255,255,255,.04);
   border-left:3px solid var(--blue);
-  padding:10px 14px;
+  padding:9px 13px;
   border-radius:10px;
 }
 
+/* Multiple choice options */
+.mc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+@media (max-width:560px){.mc-grid{grid-template-columns:1fr}}
+.mc-opt{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  text-align:left;
+  padding:12px 14px;
+  border-radius:14px;
+  border:2px solid var(--line);
+  background:var(--surface);
+  color:var(--fg);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.35;
+  transition:border-color .14s, background .14s, transform .1s;
+}
+.mc-opt:hover{border-color:var(--blue);transform:translateY(-1px)}
+.mc-opt .mc-let{
+  font-family:var(--display);
+  font-size:12px;
+  font-weight:800;
+  padding:3px 7px;
+  border-radius:7px;
+  background:var(--surface-2);
+  color:var(--blue);
+  flex:none;
+}
+.mc-opt.correct{border-color:var(--mint);background:var(--mint-soft);color:var(--fg)}
+.mc-opt.correct .mc-let{background:var(--mint);color:#0E231D}
+.mc-opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--fg)}
+.mc-opt.wrong .mc-let{background:var(--bad);color:#FFF}
+
+.video-slot{display:flex;flex-direction:column;gap:8px}
 .video-wrap{
   position:relative;
   width:100%;
@@ -401,19 +496,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   border:2px solid var(--blue);
   background:#090612;
 }
-.video-wrap iframe{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt-fallback{
   display:inline-flex;
   align-items:center;
   gap:6px;
   align-self:flex-start;
-  font-size:14px;
+  font-size:13.5px;
   font-weight:800;
   color:var(--gold);
   text-decoration:none;
@@ -427,7 +516,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .timer-row{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
   background:var(--surface);
   border:1px solid var(--line);
@@ -442,12 +531,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   min-width:74px;
 }
 .timer-disp.warn{color:var(--bad);animation:pulse .5s infinite alternate}
-@keyframes pulse{from{opacity:1}to{opacity:.5}}
+@keyframes pulse{from{opacity:1}to{opacity:.45}}
+.presets{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.preset-btn{
+  font-family:var(--display);
+  font-size:11px;
+  font-weight:700;
+  padding:5px 9px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--muted);
+}
+.preset-btn:hover,.preset-btn.active{border-color:var(--blue);color:var(--fg)}
+
 .btn{
   font:inherit;
   font-weight:800;
-  font-size:14.5px;
-  padding:10px 16px;
+  font-size:14px;
+  padding:9px 15px;
   border-radius:999px;
   border:2px solid var(--line);
   background:var(--surface);
@@ -458,19 +560,44 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .btn.mint{background:var(--mint);border-color:var(--mint);color:#0E231D}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1E132E}
 .btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.sm{padding:6px 12px;font-size:13px}
 
 .ans-box{
   background:var(--mint-soft);
   border:1.5px solid rgba(79,211,163,.5);
   border-radius:14px;
-  padding:14px 16px;
+  padding:13px 15px;
   color:var(--fg);
-  font-size:15.5px;
+  font-size:15px;
   line-height:1.5;
 }
-.ans-box[hidden]{display:none}
 .ans-box b{color:var(--mint)}
+
+/* Award player picker */
+.award-box{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.award-lbl{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.award-pills{display:flex;gap:7px;flex-wrap:wrap}
+.apill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-weight:800;
+  font-size:14px;
+  padding:6px 12px;
+  border-radius:999px;
+  border:2px solid var(--line);
+  background:var(--surface);
+  color:var(--fg);
+}
+.apill.sel{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
 
 .score-actions{
   display:grid;
@@ -485,45 +612,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:8px;
-  padding:12px 10px 6px;
+  gap:6px;
+  padding:8px 10px 4px;
 }
-.res-emoji{font-size:52px;line-height:1}
-.res-score{
+.res-emoji{font-size:50px;line-height:1}
+.res-winner{
   font-family:var(--display);
-  font-size:clamp(42px,8vw,64px);
+  font-size:clamp(22px,4.5vw,32px);
   font-weight:800;
   color:var(--gold);
-  line-height:1;
 }
-.res-rank{
-  font-family:var(--display);
-  font-size:clamp(16px,3.2vw,22px);
-  font-weight:800;
-  color:var(--mint);
-}
-.res-desc{color:var(--fg);font-size:16px;max-width:54ch}
-.res-meaning{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:14px 16px;
-  font-size:14.5px;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.tier-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px 12px;
-  font-size:13.5px;
-  color:var(--muted);
-}
-@media (max-width:560px){.tier-list{grid-template-columns:1fr}}
-.tier-list .cur{color:var(--gold);font-weight:800}
-
-.lb{
+.res-desc{color:var(--fg);font-size:15.5px;max-width:54ch}
+.podium{
   background:#120C25;
   border:2px solid var(--line);
   border-radius:16px;
@@ -532,52 +632,67 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
   flex-direction:column;
   gap:8px;
 }
-.lb h4{font-size:12px;letter-spacing:.1em;color:var(--pink);text-transform:uppercase;text-align:center}
-.lb-row{
+.podium h4{font-size:12px;letter-spacing:.1em;color:var(--pink);text-transform:uppercase;text-align:center}
+.pod-row{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  font-family:var(--display);
-  font-size:14px;
-  padding:7px 12px;
-  border-radius:10px;
-  background:rgba(255,255,255,.03);
+  gap:10px;
+  padding:10px 13px;
+  border-radius:12px;
+  background:rgba(255,255,255,.04);
+  flex-wrap:wrap;
 }
-.lb-row.me{
-  background:linear-gradient(90deg, rgba(246,206,85,.25), rgba(79,211,163,.22));
+.pod-row.first{
+  background:linear-gradient(90deg, rgba(246,206,85,.24), rgba(79,211,163,.18));
   border:1.5px solid var(--gold);
-  color:var(--gold);
 }
+.pod-left{display:flex;align-items:center;gap:9px}
+.pod-name{font-family:var(--display);font-size:14.5px;font-weight:800}
+.pod-rank-lbl{font-size:12.5px;color:var(--muted)}
+.pod-pts{font-family:var(--display);font-size:18px;font-weight:800;color:var(--gold)}
+
 .cat-break{
   display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(175px, 1fr));
+  grid-template-columns:repeat(auto-fill, minmax(170px, 1fr));
   gap:8px;
 }
 .cb-card{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:12px;
-  padding:10px 12px;
-  font-size:13.5px;
+  padding:9px 12px;
+  font-size:13px;
   display:flex;
   flex-direction:column;
   gap:2px;
 }
 .cb-card b{color:var(--gold);font-family:var(--display);font-size:14px}
 
+.res-meaning{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.tier-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px 12px;
+  font-size:13px;
+  color:var(--muted);
+}
+@media (max-width:560px){.tier-list{grid-template-columns:1fr}}
+.tier-list .cur{color:var(--gold);font-weight:800}
 .res-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
-/* Confetti canvas */
-#confetti{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:120;
-}
-
-footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:6px}
 @media (prefers-reduced-motion: reduce){
-  .tile,.bar-fill,.pill-btn{transition:none}
+  .tile,.pill-btn,.mc-opt{transition:none}
   .modal{animation:none}
   .timer-disp.warn{animation:none}
 }
@@ -597,55 +712,37 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
   </div>
 
   <header class="hero">
-    <span class="eyebrow">English with Sis · Финальное занятие 2026</span>
-    <h1>New Year Arcade: <span>Beat MADMAX!</span></h1>
-    <p class="lead">Выбирай любую клетку на игровом табло: обсуждаем 1-ю серию 2-го сезона ОСД, смотрим видеовставки из новогодних фильмов, проходим устные челленджи и ловим ловушки ОГЭ. Цель — побить рекорд <b>MADMAX (2500)</b>!</p>
+    <span class="eyebrow">English with Sis · Новогодний спецвыпуск 2026</span>
+    <h1>New Year <span>Quiz Show</span></h1>
+    <p class="lead">Новогодняя «Своя игра» для одного или нескольких участников: добавляйте игроков с именами, открывайте клетки с новыми вопросами, клипами из зимних фильмов и звуковыми эффектами. Вопросы на 100–300 очков — с вариантами ответа!</p>
   </header>
 
-  <section class="scoreboard" id="scoreboard" aria-live="polite">
-    <div class="sb-row">
-      <div class="sb-side">
-        <div>
-          <span class="sb-label">🏆 Рекорд MADMAX</span>
-          <span class="sb-num gold">2 500</span>
-        </div>
-        <span class="beat-badge">🎉 РЕКОРД ПОБИТ!</span>
-      </div>
-      <div class="sb-side">
-        <div style="text-align:right">
-          <span class="sb-label">⚡ Счёт Кати</span>
-          <span class="sb-num mint" id="score-val">0</span>
-        </div>
-        <div class="adjust">
-          <button type="button" class="adj-btn" id="sub-100" title="Отнять 100 очков">−100</button>
-          <button type="button" class="adj-btn plus" id="add-100" title="Добавить 100 очков">+100</button>
-        </div>
-      </div>
+  <section class="players-panel" aria-label="Участники и счёт">
+    <div class="pp-head">
+      <span class="pp-title">👥 Участники (можно до 6 человек)</span>
+      <form class="add-form" id="add-player-form">
+        <input type="text" class="add-input" id="new-player-name" maxlength="18" placeholder="Имя нового участника">
+        <button type="submit" class="add-btn" id="add-player-btn">➕ Добавить</button>
+      </form>
     </div>
-    <div class="bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="0" id="prog-bar-wrap">
-      <div class="bar-fill" id="prog-fill"></div>
-    </div>
-    <div class="sb-hint">
-      <span id="sb-status">До рекорда MADMAX осталось: 2 500 очков</span>
-      <span>Прогресс сохраняется автоматически</span>
-    </div>
+    <div class="players-grid" id="players-grid" aria-live="polite"></div>
   </section>
 
   <div class="board-scroll">
-    <div class="board" id="board" role="grid" aria-label="Игровое поле Своей игры"></div>
+    <div class="board" id="board" role="grid" aria-label="Игровое поле"></div>
   </div>
 
   <div class="board-footer">
     <div class="legend">
+      <span class="tbadge mc">A–D тест</span>
       <span class="tbadge vid">🎬 видео</span>
       <span class="tbadge lucky">🎁 бонус</span>
       <span class="tbadge tmr">⏱ таймер</span>
-      <span>Нажми на любую клетку, чтобы открыть вопрос.</span>
     </div>
     <button type="button" class="pill-btn muted" id="reset-btn">Сбросить игру</button>
   </div>
 
-  <footer>Финальная новогодняя игра · Сделано для наших занятий · English with Sis</footer>
+  <footer>Новогодняя викторина · Сделано для наших занятий · English with Sis</footer>
 </div>
 
 <!-- Question Modal -->
@@ -655,7 +752,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
       <div class="m-meta">
         <span class="chip cat" id="m-cat"></span>
         <span class="chip pts" id="m-pts"></span>
-        <span class="chip lucky" id="m-lucky" hidden>🎁 Lucky Box</span>
+        <span class="chip mc" id="m-mc-chip" hidden>A–D</span>
+        <span class="chip lucky" id="m-lucky" hidden>🎁 Бонус</span>
       </div>
       <button type="button" class="close-x" id="m-close" aria-label="Закрыть">×</button>
     </div>
@@ -663,24 +761,36 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     <div class="prompt" id="m-title"></div>
     <div class="ru-tip" id="m-tip"></div>
 
-    <div id="m-video-slot" hidden style="display:flex;flex-direction:column;gap:8px">
+    <div class="video-slot" id="m-video-slot" hidden>
       <div class="video-wrap" id="m-video-wrap"></div>
       <a class="yt-fallback" id="m-yt-link" target="_blank" rel="noopener noreferrer">↗ Открыть клип на YouTube</a>
     </div>
 
-    <div class="timer-row" id="m-timer-row" hidden>
+    <div class="mc-grid" id="m-mc-grid" hidden></div>
+
+    <div class="timer-row" id="m-timer-row">
       <span class="timer-disp" id="m-timer-disp">0:30</span>
       <button type="button" class="btn blue sm" id="m-timer-start">▶ Старт</button>
       <button type="button" class="btn sm" id="m-timer-reset">↻ Сброс</button>
-      <span style="font-size:13.5px;color:var(--muted)" id="m-timer-note">Последние 5 секунд со звуком</span>
+      <div class="presets">
+        <button type="button" class="preset-btn" data-sec="15">15с</button>
+        <button type="button" class="preset-btn" data-sec="30">30с</button>
+        <button type="button" class="preset-btn" data-sec="45">45с</button>
+        <button type="button" class="preset-btn" data-sec="60">60с</button>
+      </div>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button type="button" class="btn gold sm" id="m-ans-btn">👀 Показать ответ / подсказку</button>
+      <button type="button" class="btn gold sm" id="m-ans-btn">👀 Показать ответ / пояснение</button>
     </div>
     <div class="ans-box" id="m-ans-box" hidden></div>
 
-    <div class="score-actions" id="m-score-actions">
+    <div class="award-box">
+      <span class="award-lbl">Кому начислить баллы?</span>
+      <div class="award-pills" id="m-award-pills"></div>
+    </div>
+
+    <div class="score-actions">
       <button type="button" class="btn mint" id="m-ok-btn">✅ Засчитать</button>
       <button type="button" class="btn gold" id="m-half-btn">½ Половина</button>
       <button type="button" class="btn bad" id="m-zero-btn">❌ 0 баллов</button>
@@ -696,7 +806,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
   <div class="modal">
     <div class="modal-head">
       <div class="m-meta">
-        <span class="chip cat">Palace Arcade · Итоги игры</span>
+        <span class="chip cat">New Year Quiz Show · Итоги</span>
         <span class="chip pts" id="res-date"></span>
       </div>
       <button type="button" class="close-x" id="res-close" aria-label="Закрыть">×</button>
@@ -704,21 +814,20 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
 
     <div class="res-hero">
       <div class="res-emoji" id="res-emoji">🏆</div>
-      <h2 id="res-title" style="font-size:clamp(20px,3.8vw,28px)">Итоговый счёт Кати</h2>
-      <div class="res-score" id="res-score">0</div>
-      <div class="res-rank" id="res-rank"></div>
+      <h2 id="res-title" style="font-size:16px;color:var(--muted)">Итоги игры</h2>
+      <div class="res-winner" id="res-winner"></div>
       <p class="res-desc" id="res-desc"></p>
     </div>
 
-    <div class="lb">
-      <h4>🎮 Таблица рекордов Palace Arcade</h4>
-      <div id="res-lb" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div class="podium">
+      <h4>🏆 Итоговый рейтинг участников</h4>
+      <div id="res-podium" style="display:flex;flex-direction:column;gap:7px"></div>
     </div>
 
     <div class="cat-break" id="res-cats"></div>
 
     <div class="res-meaning">
-      <b style="color:var(--gold);font-family:var(--display);font-size:12px;letter-spacing:.06em;text-transform:uppercase">Что означают баллы?</b>
+      <b style="color:var(--gold);font-family:var(--display);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase">Что означают баллы?</b>
       <div class="tier-list" id="res-tiers"></div>
     </div>
 
@@ -731,193 +840,272 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
 
 <script>
 (function(){
-  const RECORD = 2500;
-  const STORE_KEY = "ews-arcade-2026";
+  const STORE_KEY = "ews-ny-quiz-2026";
+  const COLORS = ["#FF6FA3", "#4FD3A3", "#F6CE55", "#8EA2FF", "#FF9D42", "#C09EFF"];
+  const LETTERS = ["A", "B", "C", "D"];
 
   const CATS = [
-    { icon:"👾", name:"S2E1: MADMAX" },
-    { icon:"🎬", name:"Movie Clips" },
-    { icon:"🎄", name:"New Year Vibes" },
-    { icon:"⚡", name:"OGE Traps" },
-    { icon:"🎁", name:"Speak & Bonus" }
+    { icon:"🎬", name:"Winter Cinema" },
+    { icon:"🌍", name:"Winter Around the World" },
+    { icon:"❄️", name:"Winter Idioms & Slang" },
+    { icon:"⚡", name:"English Brain Teasers" },
+    { icon:"🎁", name:"Party Challenges" }
   ];
 
   const TILES = [
-    // ===== Cat 0: S2E1 MADMAX =====
+    // ===== Cat 0: Winter Cinema (fresh movies, comprehension questions!) =====
     {
       id:"c0-100", cat:0, pts:100,
-      prompt:"Who is 008 in the opening scene in Pittsburgh, and what superpower does she have?",
-      tip:"Постарайся ответить в Past Simple / Present Simple: 2 полных предложения.",
-      answer:"<b>008 (Kali)</b> is a girl with a tattoo like Eleven’s. She can create <b>psychic illusions</b> in other people’s minds (she made the police see a collapsed tunnel so her gang could escape)."
+      video:{ id:"vjnqABgxfO0", start:0, end:45 },
+      prompt:"What is the Grinch’s loyal dog called, and why does the Grinch hate Christmas?",
+      tip:"Посмотрите отрывок и выберите правильный вариант ответа!",
+      options:[
+        "Max — he hates the noise, cheer and celebrations in Whoville",
+        "Rex — he is allergic to snow and pine trees",
+        "Buddy — he lost his sleigh on the mountain",
+        "Bruno — he hates sweet gingerbread cookies"
+      ],
+      correct:0,
+      answer:"<b>A — Max!</b> The Grinch lives alone above Whoville with his faithful dog Max and can’t stand the loud music, decorations and joyful Christmas celebrations."
     },
     {
       id:"c0-200", cat:0, pts:200,
-      video:{ id:"j9uXmrwz3Iw", start:0, end:45 },
-      prompt:"Watch the arcade clip! Whose Dig Dug high score did MADMAX beat, and how did the boys react?",
-      tip:"Посмотрите сцену из зала игровых автоматов, потом ответь в Past Simple!",
-      answer:"MADMAX beat <b>Dustin’s</b> high score on <i>Dig Dug</i> (751,300 points). Dustin was shocked and annoyed, and the boys tried to find out who the mysterious gamer was!"
+      video:{ id:"TbQm5doF_Uc", start:10, end:55 },
+      prompt:"What problem does Elsa accidentally cause in the kingdom of Arendelle?",
+      tip:"Выбери верный вариант после просмотра фрагмента!",
+      options:[
+        "She melts all the glaciers around the town",
+        "She traps the kingdom in an eternal winter",
+        "She turns everyone into funny snowmen",
+        "She cancels the royal New Year’s ball forever"
+      ],
+      correct:1,
+      answer:"<b>B — She traps Arendelle in an eternal winter!</b> When Elsa loses control of her ice powers, summer suddenly turns into freezing snow."
     },
     {
       id:"c0-300", cat:0, pts:300,
-      prompt:"Describe Max and her stepbrother Billy in 3–4 English sentences. What is your first impression of them?",
-      tip:"Используй прилагательные характера: cool, confident, mysterious, aggressive, rude, tough.",
-      answer:"<b>Max</b> is a cool, independent skater girl — confident and friendly enough to surprise Lucas and Dustin. <b>Billy</b> is her older stepbrother: loud, aggressive and intimidating."
+      video:{ id:"f0oyHtZiJJs", start:5, end:50 },
+      prompt:"Where does the mysterious midnight train take the children?",
+      tip:"Посмотри отрывок и выбери правильный пункт назначения!",
+      options:[
+        "To London for New Year’s Eve fireworks",
+        "To a famous ski resort in the Swiss Alps",
+        "To the North Pole to meet Santa Claus",
+        "To a floating ice castle in the ocean"
+      ],
+      correct:2,
+      answer:"<b>C — To the North Pole!</b> On Christmas Eve, the magical train picks up kids in their pyjamas and heads straight to Santa’s workshop."
     },
     {
-      id:"c0-400", cat:0, pts:400,
-      prompt:"True or False? Fix the false ones!\n1) Will gets a friendly nickname at school.\n2) Hopper investigates rotting pumpkin farms.\n3) Mike stopped calling Eleven after a month.",
-      tip:"Каждое неверное утверждение исправь полным предложением на английском!",
-      answer:"<b>1) FALSE</b> — kids cruelly call him “Zombie Boy”.<br><b>2) TRUE</b> — the pumpkins are rotting with strange toxic soil.<br><b>3) FALSE</b> — Mike called Eleven for <b>352 days</b>!"
+      id:"c0-400", cat:0, pts:400, timer:45,
+      video:{ id:"7tk-WZSqIGQ", start:10, end:55 },
+      prompt:"Describe how Santa delivers gifts in this clip (high-tech spaceship vs. old sleigh!). Which method would YOU choose and why?",
+      tip:"Ответь в 3–4 предложениях на английском: используй «I would choose … because …».",
+      answer:"Example: <i>The high-tech spaceship is fast and organized, while the old wooden sleigh feels magical and cosy!</i> Full points for a clear comparison and reason."
     },
     {
-      id:"c0-500", cat:0, pts:500,
-      video:{ id:"R1ZXOOLMJ8s", start:0, end:38 },
-      prompt:"Big Reveal & Predictions! At the end of Episode 1, where is Eleven and who is hiding her? What do you think the giant shadow monster in Will’s vision wants?",
-      tip:"Можно включить первые ~35 сек трейлера 2-го сезона для атмосферы (без спойлеров!).",
-      answer:"<b>Eleven is alive!</b> Chief <b>Hopper</b> is secretly hiding her in a cabin in the woods. Predictions: discuss what the giant shadow monster means for Hawkins!"
+      id:"c0-500", cat:0, pts:500, timer:45,
+      video:{ id:"aPLiBxhoug0", start:15, end:60 },
+      prompt:"Jack Frost controls ice and snow. If you had ONE winter superpower for a day, what would it be and what would you do?",
+      tip:"Попробуй построить ответ с 2nd Conditional: «If I had …, I would …»!",
+      answer:"Awesome ideas: making snow days anywhere, freezing time before midnight, flying over snowy rooftops, or turning tap water into hot chocolate!"
     },
 
-    // ===== Cat 1: Movie Clips =====
+    // ===== Cat 1: Winter Around the World =====
     {
       id:"c1-100", cat:1, pts:100,
-      video:{ id:"jEDaVHmw7r4", start:10, end:42 },
-      prompt:"Watch the clip! Name the film, its genre, and what happened to Kevin!",
-      tip:"Вспомни жанры с прошлого урока: family comedy, holiday classic, plot.",
-      answer:"<b>Home Alone (1990)</b> — a classic <b>family comedy</b>. His huge family flew to Paris for Christmas and accidentally left eight-year-old Kevin behind!"
+      prompt:"In Italy, which lucky colour do people traditionally wear on New Year’s Eve for good fortune and love?",
+      tip:"Выбери один из четырёх цветов!",
+      options:["Green", "Red", "Silver", "Purple"],
+      correct:1,
+      answer:"<b>B — Red!</b> In Italy, wearing something red on December 31st is believed to bring love, passion and good luck in the coming year."
     },
     {
       id:"c1-200", cat:1, pts:200,
-      video:{ id:"14o38xfHlXc", start:5, end:38 },
-      prompt:"Watch the Elf clip and name 3 funny things Buddy does in New York (in English!).",
-      tip:"Говори в Present Simple или Past Simple: “He runs… / He eats… / He presses…”.",
-      answer:"Example ideas: Buddy spins in the revolving door, eats candy/syrup with pasta, hugs a grumpy raccoon, thinks a fake Santa is real, or presses all the elevator buttons!"
+      prompt:"In Germany, what is the classic New Year’s Eve game “Wachsgießen”?",
+      tip:"Подумай, как в Европе любят гадать в новогоднюю ночь!",
+      options:[
+        "Throwing snowballs at a wooden bell",
+        "Melting wax and dropping it into cold water to predict the future",
+        "Racing on wooden sleds right after midnight",
+        "Hiding a lucky coin inside a sweet pancake"
+      ],
+      correct:1,
+      answer:"<b>B — Melting wax into cold water!</b> Families read the shadow of the cooled wax shape to guess what the next year will bring."
     },
     {
       id:"c1-300", cat:1, pts:300,
-      video:{ id:"wk9caHO3pW0", start:15, end:50 },
-      prompt:"Watch The Holiday trailer: what do the two women do for Christmas, and which house would YOU choose (snowy English cottage or sunny LA)?",
-      tip:"Используй I would choose … because … (как во 2-м задании устной части ОГЭ!).",
-      answer:"They <b>swap homes</b> for two weeks over Christmas (England ↔ Los Angeles). Bonus if Katya gives 2 clear reasons for her choice!"
+      prompt:"In Greece, families bake a sweet New Year’s cake called “Vasilopita”. What lucky surprise is hidden inside?",
+      tip:"У кого попадётся этот сюрприз — того ждёт удача весь год!",
+      options:["A chocolate star", "A golden ring", "A coin", "A folded paper wish"],
+      correct:2,
+      answer:"<b>C — A coin!</b> Slices are cut for each family member, and the person who finds the coin wins good luck for the whole year."
     },
     {
-      id:"c1-400", cat:1, pts:400,
-      video:{ id:"taE3PwurhYM", start:12, end:48 },
-      prompt:"Watch the Klaus trailer: who are Jesper and Klaus, and which 3 adjectives describe the mood of this animated film?",
-      tip:"Подсказка слов: cosy, heartwarming, magical, funny, emotional, colourful.",
-      answer:"<b>Jesper</b> is a lazy young postman sent to a frozen town; <b>Klaus</b> is a quiet, kind toymaker. Together they invent the tradition of delivering toys!"
+      id:"c1-400", cat:1, pts:400, bonus:true, timer:45,
+      prompt:"Invent a New Tradition! Create a funny, original New Year tradition for your own city.\nTell us: When? What do people do? Why?",
+      tip:"🎁 Бонус! Чем оригинальнее и смешнее традиция на английском — тем лучше!",
+      answer:"Check: 3–4 full sentences answering <b>When? / What? / Why?</b> (e.g., wearing silly socks in the park, singing karaoke on balconies, etc.)."
     },
     {
-      id:"c1-500", cat:1, pts:500,
-      video:{ id:"UOclJuO3W1U", start:0, end:40 },
-      prompt:"Watch Bridget Jones’s Diary trailer: what New Year resolutions does Bridget make, and how would you describe her personality in 3 adjectives?",
-      tip:"Вспомни прошлый урок — «Дневник Бриджит Джонс»! Попробуй 3 точных прилагательных.",
-      answer:"Resolutions: keep a diary, lose weight, quit bad habits, find a nice boyfriend. Personality: funny, honest, clumsy, awkward, charming, romantic."
+      id:"c1-500", cat:1, pts:500, timer:45,
+      prompt:"Winter Travel Debate! Compare celebrating New Year in Lapland (snow & northern lights) vs. Sydney, Australia (summer beach & fireworks!). Which would you pick? Give 3 reasons!",
+      tip:"Можно устроить мини-дебаты между участниками!",
+      answer:"Useful words: <i>northern lights, husky sleigh, freezing weather, flip-flops, sunny beach, iconic fireworks, unforgettable trip.</i>"
     },
 
-    // ===== Cat 2: New Year Vibes =====
+    // ===== Cat 2: Winter Idioms & Slang =====
     {
       id:"c2-100", cat:2, pts:100,
-      prompt:"Match 3 countries to their midnight traditions:\nSpain 🍇   ·   Denmark 🍽️   ·   Brazil 🌊",
-      tip:"Назови традицию для каждой страны хотя бы одним полным предложением!",
-      answer:"<b>Spain:</b> eat 12 grapes at midnight for good luck.<br><b>Denmark:</b> smash old plates on friends’ doors.<br><b>Brazil:</b> wear white and jump over 7 ocean waves."
+      prompt:"What does the English idiom “break the ice” mean?",
+      tip:"Очень полезная живая фраза для общения!",
+      options:[
+        "To skate on a frozen lake",
+        "To start a conversation and help people feel relaxed",
+        "To cancel a holiday party at the last minute",
+        "To eat something very cold too fast"
+      ],
+      correct:1,
+      answer:"<b>B — To start a conversation and help people feel relaxed!</b> Example: <i>A funny joke is a great way to break the ice.</i>"
     },
     {
       id:"c2-200", cat:2, pts:200,
-      prompt:"Holiday Alias! Explain these 3 words to Polina in English WITHOUT the forbidden words:\n1) FIREWORKS (no: sky, boom)\n2) WISH LIST (no: want, present)\n3) SNOWMAN (no: snow, carrot)",
-      tip:"Полина угадывает слово по описанию Кати. Зачёт за объяснение без запрещённых слов!",
-      answer:"Great clue ideas:<br>• <b>FIREWORKS:</b> bright colourful lights we set off on New Year’s Eve.<br>• <b>WISH LIST:</b> a paper/list of gifts you dream about getting.<br>• <b>SNOWMAN:</b> a white winter figure children build outside with a scarf and hat."
+      prompt:"If someone says “I’m snowed under with work”, what do they mean?",
+      tip:"Обрати внимание на картинку, которую создаёт эта фраза!",
+      options:[
+        "They are playing outside in deep snow",
+        "They have way too much work to do",
+        "They forgot their notebook at home",
+        "They finished all tasks ahead of schedule"
+      ],
+      correct:1,
+      answer:"<b>B — They have way too much work to do!</b> Literally covered in tasks, just like under heavy snow."
     },
     {
       id:"c2-300", cat:2, pts:300,
-      prompt:"Would You Rather — New Year Edition!\nCelebrate on a tropical beach 🌴 OR in a snowy mountain cabin 🏔️?\nExplain in 2–3 sentences.",
-      tip:"Отличный момент отработать конструкцию «I would rather celebrate … because …».",
-      answer:"Accept any full answer with <b>2–3 sentences</b> and a clear reason (e.g. cosy fireplace vs. warm ocean and fireworks)."
+      prompt:"What does “walking on thin ice” mean?",
+      tip:"Что будет, если наступить на очень тонкий лёд?",
+      options:[
+        "Wearing stylish new winter boots",
+        "Doing something risky that might get you into trouble",
+        "Feeling very sleepy during winter",
+        "Going on an exciting winter trip"
+      ],
+      correct:1,
+      answer:"<b>B — Doing something risky that might get you into trouble!</b> Example: <i>You’re walking on thin ice if you skip homework again!</i>"
     },
     {
-      id:"c2-400", cat:2, pts:400, bonus:true, awardPts:800, timer:15,
-      prompt:"SPEED CHALLENGE (×2 POINTS = 800!) Name 6 winter or New Year words/phrases in English in 15 seconds!",
-      tip:"🎁 Lucky Box! Все очки удваиваются! Запусти таймер 15 секунд перед стартом.",
-      answer:"Possible answers: snowflake, garland, fairy lights, resolution, gingerbread, unwrap presents, sleigh, countdown, reindeer, chimney, hot chocolate, firework, wreath, mittens."
+      id:"c2-400", cat:2, pts:400, timer:45,
+      prompt:"Use the Idiom! Make a funny 2-sentence mini-story in English using “break the ice” OR “snowed under”!",
+      tip:"Можешь рассказать про школу, праздник или смешную выдуманную ситуацию.",
+      answer:"Example: <i>I was snowed under with maths homework, so I broke the ice with my teacher by bringing her gingerbread cookies!</i>"
     },
     {
-      id:"c2-500", cat:2, pts:500,
-      prompt:"Invent 2 funny New Year’s resolutions for any Stranger Things character!\n“In 2027, Hopper / Dustin / Steve / Eleven is going to …”",
-      tip:"Можно взять любых героев ОСД — чем смешнее, тем лучше!",
-      answer:"Fun examples:<br>• <i>Eleven is going to open an Eggo waffle restaurant.</i><br>• <i>Dustin is going to beat MADMAX’s high score!</i><br>• <i>Steve is going to share his hair care secret.</i>"
+      id:"c2-500", cat:2, pts:500, timer:45,
+      prompt:"Winter Taboo! Explain these 3 words in English WITHOUT the forbidden words:\n1. MITTENS (no: hands, gloves)\n2. SLEIGH (no: Santa, snow)\n3. ICICLE (no: ice, roof)",
+      tip:"Другие участники или преподаватель угадывают слово! Зачёт за все 3 описания без запрещённых слов.",
+      answer:"Clue ideas:<br>• <b>MITTENS:</b> warm winter clothing you wear on your fingers.<br>• <b>SLEIGH:</b> a vehicle pulled by horses or reindeer in winter.<br>• <b>ICICLE:</b> a sharp frozen drop hanging down outside in cold weather."
     },
 
-    // ===== Cat 3: OGE Traps =====
+    // ===== Cat 3: English Brain Teasers =====
     {
       id:"c3-100", cat:3, pts:100,
-      prompt:"Irregular Verb Speed-Run! Say the 2nd and 3rd forms of:\n1) buy   2) choose   3) write   4) bring",
-      tip:"Очень важно правильно произнести окончания (bought/brought)!",
-      answer:"1) buy — <b>bought — bought</b><br>2) choose — <b>chose — chosen</b><br>3) write — <b>wrote — written</b><br>4) bring — <b>brought — brought</b>"
+      prompt:"Choose the grammatically correct sentence:",
+      tip:"Помни: неисчисляемое существительное snow или исчисляемое?",
+      options:[
+        "There is much snows outside today.",
+        "There are many snow outside today.",
+        "There is a lot of snow outside today.",
+        "There are a few snow outside today."
+      ],
+      correct:2,
+      answer:"<b>C — There is a lot of snow outside today.</b> <i>Snow</i> is uncountable, so it has no plural <i>-s</i> and takes singular <i>is</i>."
     },
     {
       id:"c3-200", cat:3, pts:200,
-      prompt:"Fix the 2 OGE traps!\n1) “I am looking forward to see you.”\n2) “Two windows was broken.”",
-      tip:"Обе ошибки постоянно встречаются в письме и грамматике ОГЭ!",
-      answer:"1) I am looking forward to <b>seeing</b> you. (после <i>look forward to</i> нужен герундий -ing или существ.)<br>2) Two windows <b>were</b> broken. (множественное число!)"
+      prompt:"“By the time we arrived at the party, everyone _____ already _____ the countdown!”",
+      tip:"Какое действие произошло РАНЬШЕ другого действия в прошлом?",
+      options:[
+        "has / started",
+        "had / started",
+        "was / starting",
+        "did / start"
+      ],
+      correct:1,
+      answer:"<b>B — had started!</b> Past Perfect shows an action completed <i>before</i> another past action (<i>arrived</i>)."
     },
     {
       id:"c3-300", cat:3, pts:300,
-      prompt:"Word Formation Sprint (Tasks 29–34):\n1) HAPPY → noun\n2) FORGET → “незабываемый”\n3) TRADITION → adjective",
-      tip:"Проверь правописание — на экзамене за одну букву снимают балл!",
-      answer:"1) <b>happiness</b> (y → i + -ness)<br>2) <b>unforgettable</b> (un- + forget + t + -able)<br>3) <b>traditional</b> (-al)"
+      prompt:"Which word does NOT belong in the winter weather group?",
+      tip:"Найди лишнее слово по смыслу!",
+      options:["blizzard", "frost", "drought", "sleet"],
+      correct:2,
+      answer:"<b>C — drought (засуха)!</b> <i>Blizzard</i> = метель, <i>frost</i> = мороз/иней, <i>sleet</i> = мокрый снег с дождём."
     },
     {
-      id:"c3-400", cat:3, pts:400,
-      prompt:"Grammar Traps (Tasks 20–28):\n1) The first electric tree lights _____ (INVENT) in 1882.\n2) If it _____ (SNOW) on Dec 31st, we will go outside.",
-      tip:"Проверь: актив или пассив? И можно ли ставить will после if?",
-      answer:"1) <b>were invented</b> (Past Simple Passive, множественное число <i>lights</i>!)<br>2) <b>snows</b> (1st Conditional: после <i>if</i> — только Present Simple, 3-е лицо ед. ч. -s!)"
+      id:"c3-400", cat:3, pts:400, timer:45,
+      prompt:"Fix 3 Mistakes! Find and fix all 3 grammar errors:\n“Dear Anna, Yesterday we go to the skating rink. It was more colder than last week, so we drinked hot cocoa!”",
+      tip:"Подсказка: проверь прошедшее время и сравнительную степень прилагательного!",
+      answer:"1) go → <b>went</b> (Past Simple)<br>2) more colder → <b>colder</b> (двойная степень — ошибка!)<br>3) drinked → <b>drank</b> (неправильный глагол!)"
     },
     {
-      id:"c3-500", cat:3, pts:500,
-      prompt:"Mini Reading T/F/NS Trap!\nText: “In Scotland, New Year’s Eve is called Hogmanay. Friends visit each other and bring small gifts like shortbread or coal for good luck.”\nStatement: “In Scotland, people always eat turkey at Hogmanay.”\nTrue, False or Not stated? Why?",
-      tip:"Главная ловушка пробника — не додумывай то, чего нет в тексте!",
-      answer:"<b>3 — NOT STATED!</b> In the text there is NO mention of turkey at all (only shortbread and coal as gifts)."
+      id:"c3-500", cat:3, pts:500, timer:45,
+      prompt:"Word Family Challenge! Transform all 3 root words:\n1) The streets looked _____ (MAGIC) in the snow.\n2) Thanks for your _____ (INVITE) to the party!\n3) She opened the box _____ (EXCITE).",
+      tip:"Определи часть речи для каждого пропуска: прил. / сущ. / наречие!",
+      answer:"1) <b>magical</b> (прилагательное)<br>2) <b>invitation</b> (существительное)<br>3) <b>excitedly</b> (наречие: с волнением/восторгом)"
     },
 
-    // ===== Cat 4: Speak & Bonus =====
+    // ===== Cat 4: Party Challenges =====
     {
-      id:"c4-100", cat:4, pts:100, timer:30,
-      prompt:"30-Second Challenge! Describe your ideal December 31st from morning to midnight!",
-      tip:"Нажми «Старт 0:30» — цель говорить без долгих пауз до гонга!",
-      answer:"Check: full sentences, connectors (<i>first, then, after that, at midnight</i>) and New Year vocabulary!"
+      id:"c4-100", cat:4, pts:100,
+      prompt:"Winter Science! How many sides does almost every real snowflake have?",
+      tip:"Вспомни геометрию настоящей снежинки!",
+      options:["4", "5", "6", "8"],
+      correct:2,
+      answer:"<b>C — 6 sides!</b> Water molecules naturally form hexagonal crystals as they freeze in the clouds."
     },
     {
-      id:"c4-200", cat:4, pts:200, bonus:true,
-      prompt:"Flip the Roles — Ask Polina! Ask Polina 2 questions in English about her New Year plans or 2026 memories, and react to her answers!",
-      tip:"🎁 Lucky Box! Полные баллы за 2 грамотных вопроса + живую реакцию (Really? / That’s cool! / Me too!).",
-      answer:"Great reactions: <i>That sounds awesome! / Me too! / I’d love to try that! / Why did you choose that?</i>"
+      id:"c4-200", cat:4, pts:200,
+      prompt:"Lyrics Check! Complete the famous holiday hit:\n“Last Christmas, I gave you my heart, but the very next day…”",
+      tip:"Наверняка звучит в каждом торговом центре в декабре!",
+      options:[
+        "you left it in the snow",
+        "you gave it away",
+        "you locked it away",
+        "you flew far away"
+      ],
+      correct:1,
+      answer:"<b>B — you gave it away!</b> <i>“Last Christmas”</i> by Wham! (1984)."
     },
     {
-      id:"c4-300", cat:4, pts:300,
-      prompt:"Never Have I Ever (Winter Edition)! Say True or False + 1–2 sentences:\n1) stayed awake past 4 AM on New Year’s Eve\n2) re-watched the same movie 5+ times",
-      tip:"Отработка Present Perfect (I have stayed… / I have never re-watched…) + детали в Past Simple!",
-      answer:"Bonus praise if Katya uses <b>Present Perfect</b> for life experience and switches to <b>Past Simple</b> for the specific story!"
+      id:"c4-300", cat:4, pts:300, bonus:true,
+      prompt:"Winter Riddle!\n“I fall from the sky without getting hurt. I wear a white coat in winter and disappear in the sun. What am I?”",
+      tip:"🎁 Бонус-загадка! Прочитай внимательно каждую строчку.",
+      options:["A cloud", "A polar bear", "Snow", "Frosting"],
+      correct:2,
+      answer:"<b>C — Snow!</b> Soft, white, falls from the sky and melts away when the sun shines."
     },
     {
-      id:"c4-400", cat:4, pts:400, timer:40,
-      prompt:"Sell This Gift! Convince Polina in 3–4 English sentences to buy a glowing Eggo waffle lamp 🧇💡!",
-      tip:"Включи креатив и режим «маркетолог года»! Почему это лучший подарок 2027?",
-      answer:"Fun phrases: <i>It’s the best gift for Stranger Things fans! / It makes your room super cosy! / You won’t regret buying it!</i>"
+      id:"c4-400", cat:4, pts:400, bonus:true, awardPts:800, timer:15,
+      prompt:"15-Second Speed Blitz (×2 = 800 pts)! Name 6 things you can eat or drink in winter in English before the timer hits zero!",
+      tip:"🎁 Удвоение очков! Запусти таймер 15 секунд перед стартом.",
+      answer:"Ideas: hot chocolate, mulled cider, gingerbread, tangerines, soup, roasted chestnuts, tea with lemon, pancakes, cookies, pie, popcorn."
     },
     {
-      id:"c4-500", cat:4, pts:500, bonus:true,
-      prompt:"2027 Time Capsule! Say 3 things in English:\n1) one thing you’re proud of in 2026\n2) your favourite moment from English with Sis\n3) one dream or goal for 2027!",
-      tip:"🎁 Самая тёплая клетка игры — идеальный финал года! (Полина тоже может ответить после Кати ❤️)",
+      id:"c4-500", cat:4, pts:500, bonus:true, timer:60,
+      prompt:"2027 Wish & Compliment! Say in English:\n1) One compliment to another player (or host) here\n2) One cool thing you want to try in 2027\n3) One word to describe your mood right now!",
+      tip:"🎁 Самая тёплая клетка игры — идеальная финальная минутка года!",
       answer:"No wrong answers — full points for speaking from the heart in English! 🎄✨"
     }
   ];
 
   const TIERS = [
-    { min:0, max:700, emoji:"🚲", rank:"Hawkins Rookie", desc:"Разминка пройдена! Ты уже на старте — каждый вопрос приближает тебя к заветным 58+ на ОГЭ." },
-    { min:701, max:1400, emoji:"🧇", rank:"Eggo Explorer", desc:"Классное начало! Ты уверенно справляешься с темами и не боишься говорить на английском." },
-    { min:1401, max:2100, emoji:"🎮", rank:"Palace Arcade Pro", desc:"Очень крутой результат! Отличное чувство юмора, классный словарный запас и боевой настрой." },
-    { min:2101, max:2499, emoji:"⚡", rank:"Eleven’s Squad", desc:"Ты была в одном шаге от рекорда MADMAX! Настоящая сила — как у Оди в финале сезона." },
-    { min:2500, max:3999, emoji:"🏆", rank:"NEW HIGH SCORE: BEAT MADMAX!", desc:"Ты ПОБИЛА рекорд игрового зала Хоукинса! Отличный английский, смелость и знания ОГЭ — горжусь тобой!" },
-    { min:4000, max:99999, emoji:"👑", rank:"QUEEN OF HAWKINS & OGE LEGEND", desc:"Абсолютная легенда! И Хоукинс спасён, и ОГЭ 2027 точно в кармане. С наступающим Новым годом!" }
+    { min:0, max:600, emoji:"⛄", rank:"Snowball Starter", desc:"Классная разминка! Праздничный старт пройден, дальше — только выше." },
+    { min:601, max:1200, emoji:"☕", rank:"Cosy Explorer", desc:"Отличная игра! Уверенная лексика и смелый английский." },
+    { min:1201, max:1800, emoji:"🎄", rank:"Festive Pro", desc:"Супер-результат! Настоящий эксперт по зимним традициям, кино и идиомам." },
+    { min:1801, max:2499, emoji:"✨", rank:"Winter Star", desc:"Блестяще! Ты отлично справляешься и с вопросами, и с устными челленджами." },
+    { min:2500, max:3499, emoji:"🏆", rank:"New Year Champion", desc:"Вау! Настоящая чемпионка новогодней викторины — потрясающий уровень!" },
+    { min:3500, max:99999, emoji:"👑", rank:"Grand Snow Queen", desc:"Абсолютный триумф! Безупречная игра и великолепный английский!" }
   ];
 
   // ============== Web Audio Sound Engine ==============
@@ -955,34 +1143,18 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
 
   const SFX = {
     select(){ tone(523.25, 0.07, "square", 0.055, 0); tone(783.99, 0.09, "square", 0.055, 0.07); },
-    bonus(){
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.12, "triangle", 0.09, i * 0.065));
-    },
-    correct(){
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.13, "triangle", 0.09, i * 0.07));
-    },
-    half(){
-      tone(659.25, 0.12, "triangle", 0.08, 0);
-      tone(783.99, 0.16, "triangle", 0.08, 0.1);
-    },
-    wrong(){
-      [392, 369.99, 349.23, 311.13].forEach((f, i) => tone(f, 0.14, "sawtooth", 0.05, i * 0.1));
-    },
-    tick(){ tone(980, 0.05, "square", 0.04, 0); },
+    bonus(){ [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.12, "triangle", 0.09, i * 0.065)); },
+    correct(){ [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.13, "triangle", 0.09, i * 0.07)); },
+    half(){ tone(659.25, 0.12, "triangle", 0.08, 0); tone(783.99, 0.16, "triangle", 0.08, 0.1); },
+    wrong(){ [392, 369.99, 349.23, 311.13].forEach((f, i) => tone(f, 0.14, "sawtooth", 0.05, i * 0.1)); },
+    tick(){ tone(980, 0.05, "square", 0.045, 0); },
     gong(){
       tone(660, 0.35, "triangle", 0.11, 0, 520);
       tone(440, 0.55, "sine", 0.09, 0.06, 330);
     },
     fanfare(){
-      const seq = [
-        [523.25, 0.12, 0.0],
-        [659.25, 0.12, 0.11],
-        [783.99, 0.12, 0.22],
-        [1046.5, 0.26, 0.34],
-        [783.99, 0.11, 0.62],
-        [1046.5, 0.42, 0.74]
-      ];
-      seq.forEach(([f, d, t]) => tone(f, d, "triangle", 0.1, t));
+      [[523.25,0.12,0],[659.25,0.12,0.11],[783.99,0.12,0.22],[1046.5,0.26,0.34],[783.99,0.11,0.62],[1046.5,0.42,0.74]]
+        .forEach(([f,d,t]) => tone(f, d, "triangle", 0.1, t));
     }
   };
 
@@ -990,21 +1162,17 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const confCanvas = document.getElementById("confetti");
   let confRaf = 0;
-  function launchConfetti(durationMs = 2600){
+  function launchConfetti(durationMs = 2800){
     if (reduceMotion) return;
     cancelAnimationFrame(confRaf);
     const ctx = confCanvas.getContext("2d");
     const w = confCanvas.width = window.innerWidth;
     const h = confCanvas.height = window.innerHeight;
     const cols = ["#F6CE55", "#FF6FA3", "#4FD3A3", "#8EA2FF", "#FF9D42", "#FFFFFF"];
-    const pieces = Array.from({ length: 110 }, () => ({
-      x: Math.random() * w,
-      y: -20 - Math.random() * h * 0.4,
-      vx: (Math.random() - 0.5) * 4.5,
-      vy: 2.5 + Math.random() * 4.2,
-      sz: 6 + Math.random() * 6,
-      rot: Math.random() * 6.28,
-      vr: (Math.random() - 0.5) * 0.25,
+    const pieces = Array.from({ length: 115 }, () => ({
+      x: Math.random() * w, y: -20 - Math.random() * h * 0.4,
+      vx: (Math.random() - 0.5) * 4.5, vy: 2.5 + Math.random() * 4.2,
+      sz: 6 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25,
       c: cols[Math.floor(Math.random() * cols.length)]
     }));
     const endAt = performance.now() + durationMs;
@@ -1015,11 +1183,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
         p.x += p.vx; p.y += p.vy; p.rot += p.vr;
         if (now < endAt && p.y > h + 20) { p.y = -15; p.x = Math.random() * w; }
         if (p.y < h + 40) alive = true;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.c;
-        ctx.fillRect(-p.sz / 2, -p.sz / 3, p.sz, p.sz * 0.66);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.sz / 2, -p.sz / 3, p.sz, p.sz * 0.66);
         ctx.restore();
       }
       if (alive || now < endAt) confRaf = requestAnimationFrame(frame);
@@ -1028,33 +1193,42 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
   }
 
   // ============== State & Storage ==============
+  function defaultState(){
+    return {
+      players:[
+        { id:"p1", name:"Игрок 1", score:0, color:COLORS[0] },
+        { id:"p2", name:"Игрок 2", score:0, color:COLORS[1] }
+      ],
+      done:{}
+    };
+  }
   function loadState(){
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (raw && typeof raw.score === "number" && raw.done) return raw;
+      if (raw && Array.isArray(raw.players) && raw.players.length > 0 && raw.done) return raw;
     } catch(e){}
-    return { score:0, done:{}, beatRecordShown:false };
+    return defaultState();
   }
   function saveState(){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
   }
 
   let state = loadState();
+  let editingPlayerId = null;
   let activeTile = null;
+  let selectedPlayerId = state.players[0].id;
   let timerInt = null;
-  let timerLeft = 0;
+  let timerDuration = 30;
+  let timerLeft = 30;
 
-  // ============== DOM Elements ==============
-  const boardEl = document.getElementById("board");
-  const scoreEl = document.getElementById("score-val");
-  const openedEl = document.getElementById("opened-count");
-  const sbEl = document.getElementById("scoreboard");
-  const progFill = document.getElementById("prog-fill");
-  const progWrap = document.getElementById("prog-bar-wrap");
-  const sbStatus = document.getElementById("sb-status");
+  function fmtNum(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function escapeHtml(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function findPlayer(id){ return state.players.find(p => p.id === id) || null; }
+
+  // ============== Sound toggle ==============
   const soundBtn = document.getElementById("sound-toggle");
-
-  // Sound toggle
   soundBtn.onclick = () => {
     soundOn = !soundOn;
     soundBtn.setAttribute("aria-pressed", String(soundOn));
@@ -1063,29 +1237,134 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     if (soundOn) SFX.select();
   };
 
-  function fmtNum(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  // ============== Render Players ==============
+  const playersGrid = document.getElementById("players-grid");
+  const addInput = document.getElementById("new-player-name");
+  const addBtn = document.getElementById("add-player-btn");
 
-  function updateScoreboard(checkBeat=false){
-    scoreEl.textContent = fmtNum(state.score);
-    const doneCount = Object.keys(state.done).length;
-    openedEl.textContent = doneCount + " / 25";
-    const pct = Math.max(0, Math.min(100, (state.score / RECORD) * 100));
-    progFill.style.width = pct + "%";
-    progWrap.setAttribute("aria-valuenow", String(Math.max(0, state.score)));
-    const beaten = state.score >= RECORD;
-    sbEl.classList.toggle("beaten", beaten);
-    if (beaten){
-      sbStatus.textContent = "🎉 Ура! Рекорд MADMAX побит на +" + fmtNum(state.score - RECORD) + " очков!";
-      if (checkBeat && !state.beatRecordShown){
-        state.beatRecordShown = true;
-        saveState();
-        SFX.fanfare();
-        launchConfetti(3000);
+  document.getElementById("add-player-form").addEventListener("submit", e => {
+    e.preventDefault();
+    if (state.players.length >= 6) return;
+    const rawName = addInput.value.trim();
+    const usedColors = new Set(state.players.map(p => p.color));
+    const color = COLORS.find(c => !usedColors.has(c)) || COLORS[state.players.length % COLORS.length];
+    const p = {
+      id: "p" + Date.now() + Math.floor(Math.random() * 100),
+      name: rawName || ("Игрок " + (state.players.length + 1)),
+      score: 0,
+      color
+    };
+    state.players.push(p);
+    selectedPlayerId = p.id;
+    addInput.value = "";
+    SFX.select();
+    saveState();
+    renderPlayers();
+  });
+
+  function renderPlayers(){
+    playersGrid.innerHTML = "";
+    const maxScore = Math.max(0, ...state.players.map(p => p.score));
+    addBtn.disabled = state.players.length >= 6;
+    addBtn.textContent = state.players.length >= 6 ? "Макс. 6 игроков" : "➕ Добавить";
+
+    state.players.forEach(p => {
+      const isLeader = maxScore > 0 && p.score === maxScore;
+      const card = document.createElement("div");
+      card.className = "pcard" + (isLeader ? " leader" : "");
+
+      const top = document.createElement("div");
+      top.className = "pcard-top";
+
+      const nameWrap = document.createElement("div");
+      nameWrap.className = "pname-wrap";
+      const dot = document.createElement("span");
+      dot.className = "pdot";
+      dot.style.background = p.color;
+      nameWrap.appendChild(dot);
+
+      if (editingPlayerId === p.id){
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "rename-in";
+        inp.maxLength = 18;
+        inp.value = p.name;
+        const commit = () => {
+          const v = inp.value.trim();
+          if (v) p.name = v;
+          editingPlayerId = null;
+          saveState();
+          renderPlayers();
+          renderBoard();
+        };
+        inp.addEventListener("keydown", ev => {
+          if (ev.key === "Enter") { ev.preventDefault(); commit(); }
+          if (ev.key === "Escape") { editingPlayerId = null; renderPlayers(); }
+        });
+        inp.addEventListener("blur", commit);
+        nameWrap.appendChild(inp);
+        setTimeout(() => { inp.focus(); inp.select(); }, 0);
+      } else {
+        const nm = document.createElement("span");
+        nm.className = "pname";
+        nm.textContent = (isLeader ? "👑 " : "") + p.name;
+        nameWrap.appendChild(nm);
       }
-    } else {
-      sbStatus.textContent = "До рекорда MADMAX осталось: " + fmtNum(RECORD - state.score) + " очков";
-    }
+      top.appendChild(nameWrap);
+
+      const icons = document.createElement("div");
+      icons.style.display = "flex";
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "picon-btn";
+      editBtn.title = "Переименовать";
+      editBtn.textContent = "✏️";
+      editBtn.onclick = () => { editingPlayerId = p.id; renderPlayers(); };
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "picon-btn del";
+      delBtn.title = "Удалить участника";
+      delBtn.textContent = "×";
+      delBtn.disabled = state.players.length <= 1;
+      delBtn.onclick = () => {
+        if (state.players.length <= 1) return;
+        state.players = state.players.filter(x => x.id !== p.id);
+        if (selectedPlayerId === p.id) selectedPlayerId = state.players[0].id;
+        saveState();
+        renderPlayers();
+        renderBoard();
+      };
+      icons.appendChild(editBtn);
+      icons.appendChild(delBtn);
+      top.appendChild(icons);
+
+      const bot = document.createElement("div");
+      bot.className = "pcard-bot";
+      const sc = document.createElement("span");
+      sc.className = "pscore";
+      sc.style.color = p.color;
+      sc.textContent = fmtNum(p.score);
+
+      const adj = document.createElement("div");
+      adj.className = "adjust";
+      const sub = document.createElement("button");
+      sub.type = "button"; sub.className = "adj-btn"; sub.textContent = "−100";
+      sub.onclick = () => { p.score = Math.max(0, p.score - 100); saveState(); renderPlayers(); };
+      const add = document.createElement("button");
+      add.type = "button"; add.className = "adj-btn plus"; add.textContent = "+100";
+      add.onclick = () => { p.score += 100; SFX.half(); saveState(); renderPlayers(); };
+      adj.appendChild(sub); adj.appendChild(add);
+
+      bot.appendChild(sc); bot.appendChild(adj);
+      card.appendChild(top); card.appendChild(bot);
+      playersGrid.appendChild(card);
+    });
   }
+
+  // ============== Render 5x5 Board ==============
+  const boardEl = document.getElementById("board");
+  const openedEl = document.getElementById("opened-count");
 
   function renderBoard(){
     boardEl.innerHTML = "";
@@ -1093,12 +1372,11 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
       const head = document.createElement("div");
       head.className = "cat-head";
       head.setAttribute("data-cat", String(ci));
-      head.innerHTML = `<span class="ico">${c.icon}</span><span class="nm">${c.name}</span>`;
+      head.innerHTML = `<span class="ico">${c.icon}</span><span class="nm">${escapeHtml(c.name)}</span>`;
       boardEl.appendChild(head);
     });
 
-    const rows = [100, 200, 300, 400, 500];
-    rows.forEach(pts => {
+    [100, 200, 300, 400, 500].forEach(pts => {
       CATS.forEach((_, ci) => {
         const tile = TILES.find(t => t.cat === ci && t.pts === pts);
         const info = state.done[tile.id];
@@ -1108,11 +1386,13 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
         if (tile.bonus) btn.classList.add("lucky-tile");
         if (info){
           btn.classList.add("done", info.status);
+          const owner = info.playerId ? findPlayer(info.playerId) : null;
           const lbl = info.earned > 0 ? "+" + info.earned : "0";
-          const sub = info.status === "ok" ? "выполнено" : info.status === "half" ? "половина" : "пройдено";
+          const sub = owner ? escapeHtml(owner.name) : (info.status === "zero" ? "пройдено" : "выполнено");
           btn.innerHTML = `<span>${lbl}</span><span class="sub-st">${sub}</span>`;
         } else {
           const badges = [];
+          if (tile.options) badges.push('<span class="tbadge mc">A–D</span>');
           if (tile.video) badges.push('<span class="tbadge vid">🎬</span>');
           if (tile.bonus) badges.push('<span class="tbadge lucky">🎁</span>');
           if (tile.timer) badges.push(`<span class="tbadge tmr">⏱${tile.timer}s</span>`);
@@ -1123,41 +1403,31 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
         boardEl.appendChild(btn);
       });
     });
-    updateScoreboard(false);
+    openedEl.textContent = Object.keys(state.done).length + " / 25";
   }
-
-  // Fine-tune +/- 100 buttons
-  document.getElementById("add-100").onclick = () => {
-    state.score += 100;
-    SFX.half();
-    saveState();
-    updateScoreboard(true);
-  };
-  document.getElementById("sub-100").onclick = () => {
-    state.score = Math.max(0, state.score - 100);
-    saveState();
-    updateScoreboard(false);
-  };
 
   // ============== Question Modal ==============
   const qOverlay = document.getElementById("q-overlay");
   const mCat = document.getElementById("m-cat");
   const mPts = document.getElementById("m-pts");
+  const mMcChip = document.getElementById("m-mc-chip");
   const mLucky = document.getElementById("m-lucky");
   const mTitle = document.getElementById("m-title");
   const mTip = document.getElementById("m-tip");
   const mVideoSlot = document.getElementById("m-video-slot");
   const mVideoWrap = document.getElementById("m-video-wrap");
   const mYtLink = document.getElementById("m-yt-link");
-  const mTimerRow = document.getElementById("m-timer-row");
+  const mMcGrid = document.getElementById("m-mc-grid");
   const mTimerDisp = document.getElementById("m-timer-disp");
   const mTimerStart = document.getElementById("m-timer-start");
   const mTimerReset = document.getElementById("m-timer-reset");
   const mAnsBtn = document.getElementById("m-ans-btn");
   const mAnsBox = document.getElementById("m-ans-box");
+  const mAwardPills = document.getElementById("m-award-pills");
   const mOkBtn = document.getElementById("m-ok-btn");
   const mHalfBtn = document.getElementById("m-half-btn");
   const mZeroBtn = document.getElementById("m-zero-btn");
+  const presetBtns = Array.from(document.querySelectorAll(".preset-btn"));
 
   function stopTimer(){
     if (timerInt){ clearInterval(timerInt); timerInt = null; }
@@ -1169,77 +1439,27 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     const s = sec % 60;
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
-
-  function openTile(tile){
-    activeTile = tile;
-    if (tile.bonus) SFX.bonus(); else SFX.select();
-
-    const cat = CATS[tile.cat];
-    const award = tile.awardPts || tile.pts;
-    mCat.textContent = cat.icon + " " + cat.name;
-    mPts.textContent = award + " очков";
-    mLucky.hidden = !tile.bonus;
-    mTitle.innerHTML = tile.prompt.replace(/\n/g, "<br>");
-    mTip.textContent = tile.tip;
-
-    // Video handling
-    mVideoWrap.innerHTML = "";
-    if (tile.video){
-      mVideoSlot.hidden = false;
-      mVideoSlot.style.display = "flex";
-      const src = `https://www.youtube.com/embed/${tile.video.id}?start=${tile.video.start}&end=${tile.video.end}&rel=0`;
-      const ifr = document.createElement("iframe");
-      ifr.src = src;
-      ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      ifr.allowFullscreen = true;
-      ifr.title = "Video clip";
-      mVideoWrap.appendChild(ifr);
-      mYtLink.href = `https://www.youtube.com/watch?v=${tile.video.id}&t=${tile.video.start}s`;
-    } else {
-      mVideoSlot.hidden = true;
-      mVideoSlot.style.display = "none";
-    }
-
-    // Timer handling
+  function setTimerDuration(sec){
     stopTimer();
-    if (tile.timer){
-      mTimerRow.hidden = false;
-      timerLeft = tile.timer;
-      mTimerDisp.textContent = fmtTimer(timerLeft);
-    } else {
-      mTimerRow.hidden = true;
-    }
-
-    // Answer box
-    mAnsBox.hidden = true;
-    mAnsBox.innerHTML = tile.answer;
-    mAnsBtn.textContent = "👀 Показать ответ / подсказку";
-
-    // Scoring button labels
-    mOkBtn.textContent = `✅ Засчитать (+${award})`;
-    mHalfBtn.textContent = `½ Половина (+${Math.round(award / 2)})`;
-    mZeroBtn.textContent = "❌ 0 баллов";
-
-    qOverlay.hidden = false;
+    timerDuration = sec;
+    timerLeft = sec;
+    mTimerDisp.textContent = fmtTimer(timerLeft);
+    presetBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.sec) === sec));
   }
 
-  function closeQuestion(){
-    stopTimer();
-    mVideoWrap.innerHTML = ""; // Stop YouTube audio immediately
-    qOverlay.hidden = true;
-    activeTile = null;
-  }
-
-  mTimerStart.onclick = () => {
-    if (!activeTile || !activeTile.timer) return;
+  presetBtns.forEach(btn => {
+    btn.addEventListener("click", () => setTimerDuration(Number(btn.dataset.sec)));
+  });
+  mTimerStart.addEventListener("click", () => {
     if (timerInt){
       stopTimer();
       return;
     }
-    if (timerLeft <= 0) timerLeft = activeTile.timer;
+    if (timerLeft <= 0) timerLeft = timerDuration;
+    ensureAudio();
     mTimerStart.textContent = "⏸ Пауза";
     mTimerDisp.textContent = fmtTimer(timerLeft);
-    ensureAudio();
+    mTimerDisp.classList.toggle("warn", timerLeft <= 5 && timerLeft > 0);
     timerInt = setInterval(() => {
       timerLeft--;
       if (timerLeft <= 0){
@@ -1255,27 +1475,123 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
         SFX.tick();
       }
     }, 1000);
-  };
-  mTimerReset.onclick = () => {
-    if (!activeTile || !activeTile.timer) return;
+  });
+  mTimerReset.addEventListener("click", () => setTimerDuration(timerDuration));
+
+  function renderAwardPills(){
+    if (!findPlayer(selectedPlayerId)) selectedPlayerId = state.players[0].id;
+    mAwardPills.innerHTML = "";
+    state.players.forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "apill" + (p.id === selectedPlayerId ? " sel" : "");
+      btn.innerHTML = `<span class="pdot" style="background:${p.color}"></span><span>${escapeHtml(p.name)}</span>`;
+      btn.onclick = () => { selectedPlayerId = p.id; renderAwardPills(); };
+      mAwardPills.appendChild(btn);
+    });
+  }
+
+  function openTile(tile){
+    activeTile = tile;
+    if (tile.bonus) SFX.bonus(); else SFX.select();
+
+    const cat = CATS[tile.cat];
+    const award = tile.awardPts || tile.pts;
+    mCat.textContent = cat.icon + " " + cat.name;
+    mPts.textContent = award + " очков";
+    mMcChip.hidden = !tile.options;
+    mLucky.hidden = !tile.bonus;
+    mTitle.innerHTML = escapeHtml(tile.prompt).replace(/\n/g, "<br>");
+    mTip.textContent = tile.tip;
+
+    // Video
+    mVideoWrap.innerHTML = "";
+    if (tile.video){
+      mVideoSlot.hidden = false;
+      const ifr = document.createElement("iframe");
+      ifr.src = `https://www.youtube.com/embed/${tile.video.id}?start=${tile.video.start}&end=${tile.video.end}&rel=0`;
+      ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      ifr.allowFullscreen = true;
+      ifr.title = "Winter movie clip";
+      mVideoWrap.appendChild(ifr);
+      mYtLink.href = `https://www.youtube.com/watch?v=${tile.video.id}&t=${tile.video.start}s`;
+    } else {
+      mVideoSlot.hidden = true;
+    }
+
+    // Multiple-choice options (100/200/300)
+    mMcGrid.innerHTML = "";
+    if (tile.options){
+      mMcGrid.hidden = false;
+      tile.options.forEach((optText, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mc-opt";
+        b.innerHTML = `<span class="mc-let">${LETTERS[idx]}</span><span>${escapeHtml(optText)}</span>`;
+        b.onclick = () => {
+          if (idx === tile.correct){
+            b.classList.add("correct");
+            SFX.correct();
+            mAnsBox.hidden = false;
+            mAnsBtn.textContent = "🙈 Скрыть ответ";
+          } else {
+            b.classList.add("wrong");
+            SFX.wrong();
+          }
+        };
+        mMcGrid.appendChild(b);
+      });
+    } else {
+      mMcGrid.hidden = true;
+    }
+
+    // Universal timer (always visible & working on every tile!)
+    setTimerDuration(tile.timer || (tile.options ? 30 : 45));
+
+    // Answer box
+    mAnsBox.hidden = true;
+    mAnsBox.innerHTML = tile.answer;
+    mAnsBtn.textContent = "👀 Показать ответ / пояснение";
+
+    // Award player picker
+    const prevInfo = state.done[tile.id];
+    if (prevInfo && prevInfo.playerId && findPlayer(prevInfo.playerId)) selectedPlayerId = prevInfo.playerId;
+    renderAwardPills();
+
+    mOkBtn.textContent = `✅ Засчитать (+${award})`;
+    mHalfBtn.textContent = `½ Половина (+${Math.round(award / 2)})`;
+    mZeroBtn.textContent = "❌ 0 баллов";
+
+    qOverlay.hidden = false;
+  }
+
+  function closeQuestion(){
     stopTimer();
-    timerLeft = activeTile.timer;
-    mTimerDisp.textContent = fmtTimer(timerLeft);
-  };
+    mVideoWrap.innerHTML = ""; // Stop video audio immediately
+    qOverlay.hidden = true;
+    activeTile = null;
+  }
 
   mAnsBtn.onclick = () => {
     mAnsBox.hidden = !mAnsBox.hidden;
-    mAnsBtn.textContent = mAnsBox.hidden ? "👀 Показать ответ / подсказку" : "🙈 Скрыть ответ";
+    mAnsBtn.textContent = mAnsBox.hidden ? "👀 Показать ответ / пояснение" : "🙈 Скрыть ответ";
   };
 
   function scoreActive(kind){
     if (!activeTile) return;
     const award = activeTile.awardPts || activeTile.pts;
     const earned = kind === "ok" ? award : kind === "half" ? Math.round(award / 2) : 0;
+
+    // Roll back previous score for this tile if re-opened
     const prev = state.done[activeTile.id];
-    if (prev) state.score -= prev.earned;
-    state.score = Math.max(0, state.score + earned);
-    state.done[activeTile.id] = { earned, status: kind };
+    if (prev && prev.playerId){
+      const oldP = findPlayer(prev.playerId);
+      if (oldP) oldP.score = Math.max(0, oldP.score - prev.earned);
+    }
+
+    const target = findPlayer(selectedPlayerId) || state.players[0];
+    if (target) target.score = Math.max(0, target.score + earned);
+    state.done[activeTile.id] = { earned, status: kind, playerId: target ? target.id : null };
     saveState();
 
     if (kind === "ok") SFX.correct();
@@ -1283,8 +1599,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     else SFX.wrong();
 
     closeQuestion();
+    renderPlayers();
     renderBoard();
-    updateScoreboard(true);
   }
 
   mOkBtn.onclick = () => scoreActive("ok");
@@ -1296,48 +1612,60 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
 
   // ============== Final Results Overlay ==============
   const resOverlay = document.getElementById("res-overlay");
+  function tierFor(score){
+    return TIERS.find(t => score >= t.min && score <= t.max) || TIERS[0];
+  }
+
   function openResults(){
     SFX.fanfare();
     launchConfetti(3200);
 
-    const tier = TIERS.find(t => state.score >= t.min && state.score <= t.max) || TIERS[0];
-    document.getElementById("res-emoji").textContent = tier.emoji;
-    document.getElementById("res-score").textContent = fmtNum(state.score);
-    document.getElementById("res-rank").textContent = tier.rank;
-    document.getElementById("res-desc").textContent = tier.desc;
-    const d = new Date();
-    document.getElementById("res-date").textContent = d.toLocaleDateString("ru-RU");
+    const sorted = [...state.players].sort((a, b) => b.score - a.score);
+    const topScore = sorted[0].score;
+    const winners = sorted.filter(p => p.score === topScore);
+    const topTier = tierFor(topScore);
 
-    // Leaderboard
-    const entries = [
-      { name:"MADMAX", score:2500, me:false },
-      { name:"DUSTIN", score:1800, me:false },
-      { name:"LUCAS", score:1200, me:false },
-      { name:"MIKE", score:900, me:false },
-      { name:"KATYA ★", score:state.score, me:true }
-    ].sort((a, b) => b.score - a.score);
-    const lbEl = document.getElementById("res-lb");
-    lbEl.innerHTML = entries.map((e, i) =>
-      `<div class="lb-row${e.me ? " me" : ""}"><span>#${i + 1} · ${e.name}</span><span>${fmtNum(e.score)}</span></div>`
-    ).join("");
+    document.getElementById("res-emoji").textContent = topTier.emoji;
+    document.getElementById("res-date").textContent = new Date().toLocaleDateString("ru-RU");
 
-    // Per-category breakdown
-    const cbEl = document.getElementById("res-cats");
-    cbEl.innerHTML = CATS.map((c, ci) => {
-      const catTiles = TILES.filter(t => t.cat === ci);
-      let opened = 0, pts = 0;
-      catTiles.forEach(t => {
-        if (state.done[t.id]) { opened++; pts += state.done[t.id].earned; }
-      });
-      return `<div class="cb-card"><span>${c.icon} ${c.name}</span><b>${fmtNum(pts)} очк.</b><span style="color:var(--muted);font-size:12.5px">Открыто: ${opened} / ${catTiles.length}</span></div>`;
+    if (state.players.length === 1){
+      document.getElementById("res-winner").textContent = `${sorted[0].name}: ${fmtNum(topScore)} очк.`;
+      document.getElementById("res-desc").textContent = `${topTier.rank} — ${topTier.desc}`;
+    } else if (winners.length > 1 && topScore > 0){
+      document.getElementById("res-winner").textContent = `Ничья! ${winners.map(w => w.name).join(" & ")}`;
+      document.getElementById("res-desc").textContent = `Обе набрали по ${fmtNum(topScore)} очков (${topTier.rank})! Настоящая новогодняя дружба!`;
+    } else {
+      document.getElementById("res-winner").textContent = `Победитель: ${winners[0].name}!`;
+      document.getElementById("res-desc").textContent = `${fmtNum(topScore)} очков · ${topTier.rank} — ${topTier.desc}`;
+    }
+
+    const medals = ["🥇", "🥈", "🥉"];
+    document.getElementById("res-podium").innerHTML = sorted.map((p, i) => {
+      const t = tierFor(p.score);
+      const isTop = p.score === topScore && topScore > 0;
+      return `<div class="pod-row${isTop ? " first" : ""}">
+        <div class="pod-left">
+          <span style="font-size:20px">${medals[i] || "⭐"}</span>
+          <span class="pdot" style="background:${p.color}"></span>
+          <div>
+            <div class="pod-name">${escapeHtml(p.name)}</div>
+            <div class="pod-rank-lbl">${t.emoji} ${t.rank}</div>
+          </div>
+        </div>
+        <span class="pod-pts">${fmtNum(p.score)}</span>
+      </div>`;
     }).join("");
 
-    // Tier meanings
-    const tlEl = document.getElementById("res-tiers");
-    tlEl.innerHTML = TIERS.map(t => {
+    document.getElementById("res-cats").innerHTML = CATS.map((c, ci) => {
+      const catTiles = TILES.filter(t => t.cat === ci);
+      let opened = 0, pts = 0;
+      catTiles.forEach(t => { if (state.done[t.id]) { opened++; pts += state.done[t.id].earned; } });
+      return `<div class="cb-card"><span>${c.icon} ${escapeHtml(c.name)}</span><b>${fmtNum(pts)} очк.</b><span style="color:var(--muted);font-size:12px">Открыто: ${opened} / ${catTiles.length}</span></div>`;
+    }).join("");
+
+    document.getElementById("res-tiers").innerHTML = TIERS.map(t => {
       const range = t.max > 9000 ? `${fmtNum(t.min)}+` : `${fmtNum(t.min)}–${fmtNum(t.max)}`;
-      const isCur = t === tier;
-      return `<div class="${isCur ? "cur" : ""}">${t.emoji} <b>${range}:</b> ${t.rank}</div>`;
+      return `<div class="${t === topTier ? "cur" : ""}">${t.emoji} <b>${range}:</b> ${t.rank}</div>`;
     }).join("");
 
     resOverlay.hidden = false;
@@ -1349,9 +1677,11 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
   resOverlay.addEventListener("click", e => { if (e.target === resOverlay) resOverlay.hidden = true; });
 
   function resetAll(){
-    state = { score:0, done:{}, beatRecordShown:false };
+    state.players.forEach(p => { p.score = 0; });
+    state.done = {};
     saveState();
     resOverlay.hidden = true;
+    renderPlayers();
     renderBoard();
   }
   document.getElementById("res-new").onclick = resetAll;
@@ -1368,7 +1698,6 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     resetAll();
   };
 
-  // Close overlays with Escape
   document.addEventListener("keydown", e => {
     if (e.key === "Escape"){
       if (!qOverlay.hidden) closeQuestion();
@@ -1376,6 +1705,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:8px}
     }
   });
 
+  renderPlayers();
   renderBoard();
 })();
 </script>
